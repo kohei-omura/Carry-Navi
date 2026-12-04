@@ -5,7 +5,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="CarryNavi">
-<meta name="theme-color" content="#07090d">
+<meta name="theme-color" content="#071535">
 <link rel="apple-touch-icon" href="carry-icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -245,6 +245,85 @@ body{font-feature-settings:"palt" 1}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+
+/* =====================================================================
+   テーマ: ロイヤルネイビー × ゴールド（見た目だけ。判定・計算には影響しない）
+   ===================================================================== */
+:root{--bg:#050f2a;--navy:#0a1d4a;--navy2:#071535;--s1:rgba(255,255,255,.07);--s2:rgba(255,255,255,.11);
+ --line:rgba(255,255,255,.14);--line2:rgba(255,255,255,.22);--ink:#f3f5fb;--mut:#a9b6d3;--dim:#8494b8;
+ --gold:#e2b558;--gold2:#ffe7a6;--gold3:#b8862b;--cta:#ff2d3f;--cta2:#d10f2c}
+html{background:var(--bg)}
+body::before{background:
+ radial-gradient(1100px 620px at 82% -12%,rgba(255,196,92,.26),transparent 60%),
+ radial-gradient(900px 640px at -12% 28%,rgba(64,118,255,.30),transparent 62%),
+ radial-gradient(900px 700px at 55% 118%,rgba(226,181,88,.20),transparent 60%),
+ linear-gradient(180deg,#0c2257 0%,#081a45 38%,#05112e 72%,#030a1e 100%)}
+/* 奥の装飾（上昇グラフ・金貨・方眼）。ガラス越しに透けて見える */
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.55;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 800' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23b8862b' stop-opacity='0'/%3E%3Cstop offset='.6' stop-color='%23e2b558' stop-opacity='.55'/%3E%3Cstop offset='1' stop-color='%23ffe7a6' stop-opacity='.9'/%3E%3C/linearGradient%3E%3CradialGradient id='c'%3E%3Cstop offset='0' stop-color='%23ffe7a6' stop-opacity='.55'/%3E%3Cstop offset='1' stop-color='%23b8862b' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cg stroke='%23ffffff' stroke-opacity='.035'%3E%3Cpath d='M0 100H400M0 200H400M0 300H400M0 400H400M0 500H400M0 600H400M0 700H400M80 0V800M160 0V800M240 0V800M320 0V800'/%3E%3C/g%3E%3Cpath d='M-10 690 L60 640 L110 660 L170 560 L230 585 L290 450 L340 470 L410 330' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3Cpath d='M-10 520 L70 500 L130 430 L200 455 L260 340 L330 300 L410 190' fill='none' stroke='url(%23g)' stroke-width='1.5' stroke-opacity='.6'/%3E%3Ccircle cx='340' cy='120' r='70' fill='url(%23c)'/%3E%3Ccircle cx='40' cy='380' r='55' fill='url(%23c)' opacity='.6'/%3E%3Ccircle cx='300' cy='720' r='90' fill='url(%23c)' opacity='.5'/%3E%3C/svg%3E") center/cover no-repeat}
+/* ガラス：強い透け感 */
+.glass,.tabbar nav{background:linear-gradient(150deg,rgba(255,255,255,.16),rgba(255,255,255,.05) 38%,rgba(120,150,255,.07) 100%);
+ border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(20px) saturate(175%);-webkit-backdrop-filter:blur(20px) saturate(175%);
+ box-shadow:0 18px 44px rgba(0,5,25,.55),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(255,255,255,.05)}
+.m,.chip,.pill{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.pf input,.pf select,.f input,.f select,.nrow select,.njson{background:rgba(3,10,32,.55);border-color:rgba(255,255,255,.2)}
+.card.buy{border-color:rgba(255,215,120,.55);box-shadow:0 18px 44px rgba(0,5,25,.55),0 0 0 1px rgba(255,215,120,.25),0 0 46px rgba(226,181,88,.22),inset 0 1px 0 rgba(255,255,255,.35)}
+.card.buy::after{background:linear-gradient(90deg,transparent,var(--gold2),transparent)}
+/* 金色の立体文字 */
+.gold3d,h1{font-family:var(--serif);background:linear-gradient(180deg,#fff8dc 0%,#ffe39a 28%,#e2b558 52%,#b8862b 72%,#f6d68a 100%);
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+ text-shadow:0 1px 0 #c9962f,0 2px 0 #b8862b,0 3px 0 #a4741f,0 4px 0 #8c6118,0 5px 0 #734e12,0 10px 22px rgba(0,0,0,.55)}
+h1{font-size:24px;letter-spacing:.06em;text-shadow:0 1px 0 #b8862b,0 2px 0 #8c6118,0 6px 14px rgba(0,0,0,.5)}
+.sub{color:var(--gold2)}
+.tile b,.crbig{color:var(--gold2)}.tile b.up{color:var(--up)}
+.sec{color:var(--gold2)}.sec::before{background:linear-gradient(90deg,var(--gold2),transparent)}
+/* 行動を促す赤いボタン */
+.btn,.nbtn.go{background:linear-gradient(180deg,#ff5a5f 0%,var(--cta) 45%,var(--cta2) 100%);color:#fff;border:0;
+ text-shadow:0 1px 0 rgba(120,0,15,.45);box-shadow:0 10px 26px rgba(255,45,63,.42),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -2px 0 rgba(120,0,20,.35)}
+.btn:hover,.nbtn.go:hover{filter:brightness(1.06)}
+.btn.ghost{background:rgba(255,45,63,.10);color:#ffd3d7;border:1px solid rgba(255,90,100,.55);text-shadow:none;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.tabbar{background:linear-gradient(180deg,transparent,rgba(4,10,30,.85) 40%)}
+.tb.on{color:#2a1a02;background:linear-gradient(180deg,#fff1c4,#e2b558 60%,#c08d2e);box-shadow:0 6px 18px rgba(226,181,88,.45),inset 0 1px 0 rgba(255,255,255,.6)}
+/* ===== ヒーロー（高水準スワップ・高金利） ===== */
+.hero{position:relative;overflow:hidden;padding:18px 18px 16px;margin-bottom:12px;border-color:rgba(255,215,120,.45)}
+.hero .art{position:absolute;right:6px;top:10px;width:44%;max-width:230px;height:auto;pointer-events:none}
+.hlead{position:relative;z-index:1;padding-right:44%;min-height:126px}
+.hero .kick{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.14em;color:#2a1a02;
+ background:linear-gradient(180deg,#fff1c4,#e2b558);padding:4px 10px;border-radius:999px;box-shadow:0 4px 12px rgba(226,181,88,.35)}
+.hero h2{margin:10px 0 0;font-family:var(--serif);font-size:15px;font-weight:700;letter-spacing:.12em;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.hero .big{position:relative;z-index:1;display:block;font-size:66px;line-height:1.02;font-weight:700;letter-spacing:-.01em;margin-top:6px;white-space:nowrap}
+.hero .big small{font-size:30px;margin-left:2px}
+.hero .cap{position:relative;z-index:1;font-family:var(--mono);font-size:11px;color:var(--mut);margin-top:6px}
+.hero .cap b{color:var(--gold2)}
+.hstats{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+.hstats>div{background:rgba(3,10,32,.42);border:1px solid rgba(255,215,120,.3);border-radius:14px;padding:10px 12px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.hstats small{display:block;font-size:10px;color:var(--mut);letter-spacing:.08em;margin-bottom:4px}
+.hstats .gold3d{font-family:var(--mono);font-size:24px;font-weight:600;text-shadow:0 1px 0 #b8862b,0 2px 0 #8c6118,0 5px 12px rgba(0,0,0,.5)}
+.hstats em{font-style:normal;display:block;font-family:var(--mono);font-size:10px;color:var(--mut);margin-top:3px}
+.hflags{position:relative;z-index:1;display:flex;gap:6px;margin-top:12px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.hflags::-webkit-scrollbar{display:none}
+.hflag{flex:none;display:inline-flex;align-items:center;gap:5px;padding:5px 9px 5px 6px;border-radius:999px;
+ background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);font-family:var(--mono);font-size:11px;backdrop-filter:blur(8px)}
+.hflag i{font-style:normal;font-size:15px;line-height:1}
+.hflag em{font-style:normal;color:var(--gold2);font-weight:600}
+.hcta{position:relative;z-index:1;display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:14px}
+.hcta .btn{margin-top:0;font-size:14px;padding:13px 10px;letter-spacing:.04em}
+.hcta .btn.ghost{width:auto;padding:13px 14px}
+.hnote{position:relative;z-index:1;font-size:10px;color:var(--dim);line-height:1.6;margin-top:10px}
+@media (max-width:360px){.hero .big{font-size:54px}.hero .kick{font-size:10px}}
+@media (min-width:1000px){
+  #tab-signal.on{grid-template-areas:"warn warn" "hero hero" "tiles tiles" "sfx srk" "lk rk" "lk nt" "sp sp" "pr pr"}
+  #hero{grid-area:hero}.hero .big{font-size:88px}.hero .art{width:40%;max-width:430px;top:14px;right:24px}.hlead{min-height:0;padding-right:0}
+  .hstats{max-width:560px}.hcta{max-width:560px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .hero .coin-stack{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+  .hero .coin-stack:nth-of-type(2){animation-delay:.12s}.hero .coin-stack:nth-of-type(3){animation-delay:.24s}
+  .hero .shine{animation:shine 3.6s ease-in-out infinite}
+}
+@keyframes rise{from{transform:translateY(18px);opacity:0}to{transform:none;opacity:1}}
+@keyframes shine{0%,100%{opacity:.0}50%{opacity:.85}}
 </style></head>
 <body><div class="wrap">
 <header>
@@ -264,6 +343,7 @@ body{font-feature-settings:"palt" 1}
 <!-- ============ シグナル ============ -->
 <section class="tab on" id="tab-signal">
   <div id="warn"></div>
+  <div id="hero"></div>
   <div class="tiles" id="tiles"></div>
   <div class="sec" id="secFx">FX Navi 連携</div>
   <div class="glass lk" id="link"></div>
@@ -629,6 +709,58 @@ function card(p,i){
 const OPEN=new Set();
 
 /* ====== サマリー・ペア一覧 ====== */
+
+/* ====== ヒーロー：高水準スワップ・高金利（表示だけ。値は carry_status.json の判定そのまま） ====== */
+function coinArt(){
+  // 積み上がる金貨（3列）＋右肩上がりのグラフ
+  let coins='';
+  [[40,4],[100,7],[160,10]].forEach(([x,n],k)=>{
+    let g='';
+    for(let i=0;i<n;i++){const y=196-i*11;
+      g+=`<rect x="${x-26}" y="${y}" width="52" height="11" fill="url(#hcS)"/><ellipse cx="${x}" cy="${y+11}" rx="26" ry="7" fill="#6e4a10"/>`
+        +`<ellipse cx="${x}" cy="${y}" rx="26" ry="7" fill="url(#hcT)" stroke="#fff3c8" stroke-opacity=".5" stroke-width=".6"/>`;}
+    const top=196-(n-1)*11;
+    g+=`<text x="${x}" y="${top+3.5}" text-anchor="middle" font-family="Arial" font-weight="900" font-size="9" fill="#8c6118">¥</text>`;
+    coins+=`<g class="coin-stack">${g}</g>`;});
+  return`<svg class="art" viewBox="0 0 260 230" aria-hidden="true">
+   <defs><linearGradient id="hcT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6cf"/><stop offset=".45" stop-color="#f1c65e"/><stop offset="1" stop-color="#b8862b"/></linearGradient>
+   <linearGradient id="hcS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8c6118"/><stop offset=".35" stop-color="#e2b558"/><stop offset=".7" stop-color="#ffe39a"/><stop offset="1" stop-color="#9a6b1c"/></linearGradient>
+   <linearGradient id="hcL" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#3ee6a0"/><stop offset="1" stop-color="#ffe7a6"/></linearGradient>
+   <linearGradient id="hcA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3ee6a0" stop-opacity=".35"/><stop offset="1" stop-color="#3ee6a0" stop-opacity="0"/></linearGradient>
+   <radialGradient id="hcG"><stop offset="0" stop-color="#ffe7a6" stop-opacity=".9"/><stop offset="1" stop-color="#ffe7a6" stop-opacity="0"/></radialGradient></defs>
+   <circle cx="200" cy="40" r="46" fill="url(#hcG)" opacity=".45"/>
+   ${coins}
+   <path d="M8 170 L58 150 L92 158 L134 112 L170 120 L214 66 L246 30 L246 230 L8 230Z" fill="url(#hcA)"/>
+   <path d="M8 170 L58 150 L92 158 L134 112 L170 120 L214 66 L246 30" fill="none" stroke="url(#hcL)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M246 30 L228 33 M246 30 L242 48" stroke="#ffe7a6" stroke-width="5" stroke-linecap="round"/>
+   <circle class="shine" cx="246" cy="30" r="10" fill="#fff8dc" opacity=".6"/></svg>`;
+}
+function hero(){
+  const el=$('#hero');if(!el||!S)return;
+  const ps=(S.pairs||[]).filter(p=>p.diff>0);
+  if(!ps.length){el.innerHTML='';return;}
+  const byDiff=ps.slice().sort((a,b)=>b.diff-a.diff),top=byDiff[0];
+  const sw=ps.filter(p=>p.swap_day_yen!=null).sort((a,b)=>b.swap_day_yen-a.swap_day_yen)[0];
+  const best=(S.ranking||[]).find(r=>r.vcls==='buy')||(S.ranking||[])[0]||top;
+  const R=S.rates||RATES,jp=R.JPY;
+  const [ip,dp]=Math.abs(top.diff).toFixed(2).split('.');
+  const flagsH=byDiff.map(p=>`<span class="hflag"><i>${FLAG[p.base]||''}</i>${esc(p.base)} <em>${fn(R[p.base],2)}%</em></span>`).join('')
+    +(jp!=null?`<span class="hflag"><i>${FLAG.JPY}</i>JPY <em style="color:var(--mut)">${fn(jp,2)}%</em></span>`:'');
+  el.innerHTML=`<div class="glass hero">${coinArt()}
+    <div class="hlead"><span class="kick">★ 高水準スワップ・高金利</span>
+    <h2>年率でつく<br>金利差</h2></div>
+    <span class="gold3d big">${sg(top.diff)}${ip}<small>.${dp}%</small></span>
+    <div class="cap">最高金利差 <b>${slash(top.symbol)}</b>（${esc(top.base)} ${fn(R[top.base],2)}% − 円 ${fn(jp,2)}%）</div>
+    <div class="hstats">
+      <div><small>スワップ/日（1万通貨）</small><span class="gold3d">${sw?sg(sw.swap_day_yen)+Math.abs(sw.swap_day_yen).toLocaleString()+'円':'—'}</span><em>${sw?slash(sw.symbol)+' ・ 理論概算':''}</em></div>
+      <div><small>${best&&best.vcls==='buy'?'買い順張りの最上位':'C/R 首位'}</small><span class="gold3d">${best?fn(best.ctr,2):'—'}</span><em>${best?slash(best.symbol)+' ・ '+((vmap[best.vcls]||vmap.none)[1]):''}</em></div>
+    </div>
+    <div class="hflags">${flagsH}</div>
+    <div class="hcta"><button class="btn" type="button" data-reg="${esc(best.symbol)}">▶ ${slash(best.symbol)} で建玉を登録</button>
+      <button class="btn ghost" type="button" data-go="${esc(best.symbol)}">詳しく</button></div>
+    <div class="hnote">※スワップは金利差からの理論概算で、実際の付与額・将来の金利は変わります。高金利通貨は急落・減価で元本を大きく失うことがあり、利益を保証するものではありません。</div>
+  </div>`;
+}
 function tiles(){
   const ps=S.pairs||[],buy=ps.filter(p=>p.vcls==='buy'),best=(S.ranking||[])[0],mx=ps.slice().sort((a,b)=>b.diff-a.diff)[0];
   $('#tiles').innerHTML=`
@@ -800,7 +932,7 @@ function render(){
   if(!S)return;
   $('#mkt').innerHTML='<i></i>'+(S.market_open?'MARKET OPEN':'MARKET CLOSED');
   $('#mkt').className='pill '+(S.market_open?'open':'close');
-  renderFeed();tiles();
+  renderFeed();hero();tiles();
   try{renderLink();}catch(e){const b=$('#link');if(b)b.innerHTML='<div class="empty">連携表示エラー: '+esc(e.message)+'</div>';}
   $('#ranking').innerHTML=(S.ranking||[]).map(rankRow).join('')||'<div class="empty">データなし</div>';
   $('#pairs').innerHTML=(S.pairs||[]).map(card).join('');
