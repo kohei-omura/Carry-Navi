@@ -161,7 +161,11 @@ h1{font-family:var(--serif);font-weight:700;font-size:23px;margin:0;letter-spaci
 .btn.ghost{background:var(--s1);color:var(--ink);border:1px solid var(--line2);box-shadow:none;font-weight:500}
 /* ===== フォーム ===== */
 .form{padding:14px}
-.pf{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.pf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pf>div{min-width:0}
+.pf input,.pf select{min-width:0;max-width:100%;box-sizing:border-box;-webkit-appearance:none;appearance:none}
+.pf input[type=date]{display:block;min-height:42px;text-align:left}
+.pf input[type=date]::-webkit-date-and-time-value{text-align:left;min-width:0}
 .pf .full{grid-column:1/-1}
 .pf label,.f label{font-size:10px;color:var(--mut);letter-spacing:.1em;display:block;margin-bottom:5px}
 .pf input,.pf select,.f input,.f select{width:100%;background:rgba(0,0,0,.35);border:1px solid var(--line2);color:var(--ink);border-radius:11px;padding:10px 11px;font-family:var(--mono);font-size:14px;outline:0}
@@ -334,6 +338,14 @@ h1{font-size:24px;letter-spacing:.06em;text-shadow:0 1px 0 #b8862b,0 2px 0 #8c61
   background:rgba(7,21,53,.92);color:#ffe7a6;border:1px solid rgba(226,181,88,.55);border-radius:14px;padding:10px 14px;font-size:13px;line-height:1.6;
   -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 12px 30px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:.25s}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+/* 折りたたみ（▼） */
+details.fold{margin:0}
+details.fold>summary.sec{cursor:pointer;list-style:none;user-select:none;-webkit-tap-highlight-color:transparent}
+details.fold>summary.sec::-webkit-details-marker{display:none}
+details.fold>summary.sec::after{content:"▼";margin-left:auto;font-size:11px;opacity:.8;transition:transform .2s}
+details.fold:not([open])>summary.sec::after{transform:rotate(-90deg)}
+details.fold>.foldbody{animation:fade .25s both}
+*,*::before,*::after{min-width:0}
 </style></head>
 <body><div class="wrap">
 <header>
@@ -372,8 +384,9 @@ h1{font-size:24px;letter-spacing:.06em;text-shadow:0 1px 0 #b8862b,0 2px 0 #8c61
 <!-- ============ ポジション ============ -->
 <section class="tab" id="tab-pos">
   <div class="tiles" id="postiles"></div>
-  <div class="sec">ポジションを登録</div>
-  <div class="glass form">
+  <details class="fold" data-fold="pos_form">
+  <summary class="sec">ポジションを登録</summary>
+  <div class="glass form foldbody">
     <div class="pf">
       <div><label>ペア</label><select id="pfSym"></select></div>
       <div><label>数量（万通貨）</label><input id="pfLot" type="number" inputmode="decimal" step="any" value="1"></div>
@@ -386,9 +399,13 @@ h1{font-size:24px;letter-spacing:.06em;text-shadow:0 1px 0 #b8862b,0 2px 0 #8c61
     <div class="hint" id="pfSize" style="margin-top:8px"></div>
     <button class="btn" id="pfAdd" type="button">ポジションを追加</button>
   </div>
+  </details>
   <div class="sec">保有中</div>
   <div id="poslist"></div>
-  <div class="note">想定日数は carry_status.json の実測値（直近シグナルでTP/SLに先に当たった中央値）。無いペアのみ「拡散＋金利差ドリフト」モデルの推定です。スワップは金利差からの理論概算で、実際の付与額とは異なります。GitHub保存を設定すると、<b>TP/SLに届いた時と、保有ペアが「様子見（下落中）」に転じた時（📉決済検討）に、毎時の自動実行がLINEで1回お知らせ</b>します（市場オープン中のみ）。未設定ならこの端末だけに保存されます。</div>
+  <details class="fold" data-fold="pos_note">
+  <summary class="sec">注意事項</summary>
+  <div class="note foldbody">想定日数は carry_status.json の実測値（直近シグナルでTP/SLに先に当たった中央値）。無いペアのみ「拡散＋金利差ドリフト」モデルの推定です。スワップは金利差からの理論概算で、実際の付与額とは異なります。GitHub保存を設定すると、<b>TP/SLに届いた時と、保有ペアが「様子見（下落中）」に転じた時（📉決済検討）に、毎時の自動実行がLINEで1回お知らせ</b>します（市場オープン中のみ）。未設定ならこの端末だけに保存されます。</div>
+  </details>
 </section>
 
 <!-- ============ ペア一覧 ============ -->
@@ -410,15 +427,18 @@ h1{font-size:24px;letter-spacing:.06em;text-shadow:0 1px 0 #b8862b,0 2px 0 #8c61
 
 <!-- ============ 設定 ============ -->
 <section class="tab" id="tab-set">
-  <div class="sec">ライブ価格</div>
-  <div class="glass form">
+  <details class="fold" data-fold="set_live">
+  <summary class="sec">ライブ価格</summary>
+  <div class="glass form foldbody">
     <div class="f"><label>ライブ価格 Worker URL</label><input id="wkUrl" type="url" inputmode="url" placeholder="https://xxxx.workers.dev"></div>
     <div class="nbtns"><button class="nbtn go" id="wkSave" type="button">保存して接続</button><button class="nbtn" id="wkClear" type="button">解除</button></div>
     <div class="hint" id="wkMsg" style="margin-top:10px"></div>
     <div class="hint" style="margin-top:8px">GMOのAPIはブラウザから直接呼べないため、中継用のCloudflare Workerが必要です。FX Navi用のWorkerのURLがそのまま使えます。無い場合は <b>worker/carry-proxy.js</b> を貼って作成（無料）。設定すると価格が15秒ごと、判定が約3分ごとに更新されます。</div>
   </div>
-  <div class="sec">資金とリスク</div>
-  <div class="glass form">
+  </details>
+  <details class="fold" data-fold="set_cfg">
+  <summary class="sec">資金とリスク</summary>
+  <div class="glass form foldbody">
     <div class="f3 f">
       <div><label>共通資金（円）</label><input id="cfEq" type="number" inputmode="numeric" step="any"></div>
       <div><label>リスク（%）</label><input id="cfRisk" type="number" inputmode="decimal" step="0.1"></div>
@@ -428,21 +448,26 @@ h1{font-size:24px;letter-spacing:.06em;text-shadow:0 1px 0 #b8862b,0 2px 0 #8c61
     <div class="hint" style="margin-top:6px">💡 <b>資金はFX Naviと共通（1つの財布）</b>です。両アプリに同じ金額を入れれば合算（2倍）にはなりません。どちらかで変えると、新しい方の金額がもう一方にも自動で反映されます（GitHub保存の設定が必要）。</div>
     <div id="eqSrc" class="hint" style="margin-top:6px"></div>
   </div>
-  <div class="sec">保有の保存（GitHub）</div>
-  <div class="glass form">
+  </details>
+  <details class="fold" data-fold="set_gh">
+  <summary class="sec">保有の保存（GitHub）</summary>
+  <div class="glass form foldbody">
     <div class="f"><label>GitHubトークン（Carry-Naviに書き込めるもの）</label><input id="ghTok" type="password" autocomplete="off" placeholder="github_pat_… / ghp_…"></div>
     <div class="nbtns"><button class="nbtn go" id="ghSave" type="button">保存して同期</button><button class="nbtn" id="ghClear" type="button">解除</button></div>
     <div class="hint" id="ghMsg" style="margin-top:10px"></div>
     <div class="hint" style="margin-top:8px">保有ポジションと共通資金を <b>carry_positions.json</b> に保存し、FX Naviが証拠金の計算に使います。トークンが無いと保有はこの端末だけに残り、<b>FX Navi側の推奨数量にCarryの保有が反映されません</b>。FX Naviのトークンが両リポジトリに使えるなら同じものでOKです（トークンはこの端末にだけ保存）。</div>
   </div>
-  <div class="sec">アプリの入れ直し（引き継ぎ）</div>
-  <div class="glass form">
+  </details>
+  <details class="fold" data-fold="set_move">
+  <summary class="sec">アプリの入れ直し（引き継ぎ）</summary>
+  <div class="glass form foldbody">
     <div class="hint" style="line-height:1.75;margin:0 0 10px">アイコンを新しくする時などにホーム画面へ追加し直しても、<b>Worker URL・GitHubトークン・資金設定・保有ポジション</b>をそのまま運べます。<br>
       ① ここで「コピー」 → ② Safariで開いて「ホーム画面に追加」 → ③ 新しいアプリで「貼り付け」 → ④ 中身が戻ったのを確かめてから古いアプリを削除<br>
       コードはこの端末のクリップボードだけを通ります（ファイルにも外にも出しません）。トークンを含むため<b>LINEなどには貼らないでください。</b></div>
     <div class="nbtns"><button class="nbtn go" type="button" onclick="Move.copy()">📦 引き継ぎコードをコピー</button><button class="nbtn" type="button" onclick="Move.paste('movepaste_s')">📥 貼り付けて引き継ぐ</button></div>
     <textarea id="movepaste_s" rows="3" placeholder="自動で読めない時は、ここに長押しで貼り付けてから「貼り付けて引き継ぐ」" style="display:none;width:100%;margin-top:10px;font-size:12px"></textarea>
   </div>
+  </details>
   <div class="sec">通知</div>
   <details class="glass ncfg" id="ncfg">
     <summary>通知設定 <span class="nstate" id="ncfgState">確認中…</span></summary>
@@ -475,6 +500,11 @@ window.Move=createMove({appName:'キャリーナビ',codePrefix:'CARRYNAVI-MOVE1
   isFresh:()=>!localStorage.getItem('carry_gh')&&!localStorage.getItem('carry_worker')&&!localStorage.getItem('carry_positions')&&!localStorage.getItem('carry_cfg'),
   notify:toast});
 document.addEventListener('DOMContentLoaded',()=>Move.renderBar('movebar'));
+/* 折りたたみ: 開閉を端末に記憶（既定は閉じる） */
+(function(){document.querySelectorAll('details.fold[data-fold]').forEach(d=>{const k='carry_fold_'+d.dataset.fold;
+  try{if(localStorage.getItem(k)==='1')d.open=true;}catch(e){}
+  d.addEventListener('toggle',()=>{try{localStorage.setItem(k,d.open?'1':'0');}catch(e){}});});})();
+
 const $=s=>document.querySelector(s);
 // ライブ価格Worker URL（設定画面から端末に保存できます。ここに直書きしてもOK）
 const LIVE_PRICE_URL = "";
@@ -826,7 +856,7 @@ function renderPos(){
   const box=$('#poslist');if(!box||!S)return;
   const arr=posLoad();
   let totPnl=0,totSwap=0;
-  if(!arr.length){box.innerHTML='<div class="glass empty">保有ポジションはまだありません。<br>上のフォーム、またはシグナルのカードから登録できます。</div>';$('#postiles').innerHTML='';return;}
+  if(!arr.length){box.innerHTML='<div class="glass empty">保有ポジションはまだありません。<br>上の「ポジションを登録」、またはシグナルのカードから登録できます。</div>';$('#postiles').innerHTML='';return;}
   box.innerHTML=arr.map((q,i)=>{
     const p=findPair(q.sym),cur=nowPrice(q.sym),units=q.lot*10000,qq=qjSym(q.sym);
     const held=Math.max(0,Math.floor((Date.now()-new Date(q.date+'T00:00:00+09:00').getTime())/864e5));
