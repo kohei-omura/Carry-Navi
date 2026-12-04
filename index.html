@@ -6,7 +6,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="CarryNavi">
 <meta name="theme-color" content="#071535">
-<link rel="apple-touch-icon" href="carry-icon-180.png">
+<link rel="apple-touch-icon" href="carry-icon-180.png?v=2">
+<link rel="icon" href="carry-favicon-32.png?v=2" sizes="32x32">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -329,12 +330,14 @@ h1{font-size:24px;letter-spacing:.06em;text-shadow:0 1px 0 #b8862b,0 2px 0 #8c61
 <header>
   <div class="brand">
    <svg class="logo" viewBox="0 0 100 100" width="42" height="42" aria-hidden="true">
-    <defs><linearGradient id="lg" x1="0" y1="0" x2="0.2" y2="1"><stop offset="0" stop-color="#f6e4b8"/><stop offset="0.5" stop-color="#cda86a"/><stop offset="1" stop-color="#937138"/></linearGradient>
-    <linearGradient id="lgr" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#249e6c"/><stop offset="1" stop-color="#73ffbd"/></linearGradient></defs>
-    <circle cx="50" cy="50" r="30" fill="none" stroke="url(#lg)" stroke-width="3.4"/>
-    <path d="M30 64 L40 58 L49 61 L60 47 L70 39" fill="none" stroke="url(#lgr)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M70 39 L62 41 M70 39 L68 47" fill="none" stroke="url(#lgr)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="50" y="45" text-anchor="middle" dominant-baseline="middle" font-family="Arial,sans-serif" font-weight="900" font-size="38" fill="url(#lg)">¥</text>
+    <defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".45" stop-color="#e9b949"/><stop offset=".6" stop-color="#a8741c"/><stop offset="1" stop-color="#f3cf78"/></linearGradient>
+    <linearGradient id="lgl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfe0ff" stop-opacity=".45"/><stop offset="1" stop-color="#9fb8ff" stop-opacity=".15"/></linearGradient></defs>
+    <rect x="20" y="17" width="4" height="66" rx="2" fill="url(#lg)"/><rect x="76" y="17" width="4" height="66" rx="2" fill="url(#lg)"/>
+    <path d="M28 20 H72 C72 38 54 44 52 50 C54 56 72 62 72 80 H28 C28 62 46 56 48 50 C46 44 28 38 28 20 Z" fill="url(#lgl)" stroke="#e8f0ff" stroke-opacity=".65" stroke-width="1.6"/>
+    <path d="M38 38 H62 C58 42 54 44 50 49 C46 44 42 42 38 38 Z" fill="url(#lg)"/>
+    <ellipse cx="50" cy="75" rx="17" ry="4.5" fill="url(#lg)"/><ellipse cx="50" cy="71" rx="16" ry="4.2" fill="url(#lg)" stroke="#5e3f0c" stroke-opacity=".5" stroke-width=".8"/><ellipse cx="50" cy="67" rx="14.5" ry="3.8" fill="url(#lg)" stroke="#5e3f0c" stroke-opacity=".5" stroke-width=".8"/>
+    <circle cx="50" cy="56" r="1.6" fill="#f1c65e"/>
+    <rect x="16" y="13" width="68" height="7" rx="3.5" fill="url(#lg)"/><rect x="16" y="80" width="68" height="7" rx="3.5" fill="url(#lg)"/>
    </svg>
    <div><h1>キャリーナビ</h1><div class="sub">CARRY · SWAP · SWING 4H</div></div></div>
   <div class="hr"><span id="mkt" class="pill">―</span><span id="feed" class="pill">読み込み中…</span></div>

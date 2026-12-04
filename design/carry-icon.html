@@ -1,0 +1,49 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;background:transparent}
+.ic{position:relative;width:1024px;height:1024px;overflow:hidden;background:linear-gradient(155deg,#16367c 0%,#0b2257 35%,#061535 70%,#030a1e 100%)}
+.ic>*{position:absolute;inset:0}
+</style></head><body><div class="ic">
+<svg viewBox="0 0 1024 1024"><defs>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6cf"/><stop offset=".3" stop-color="#f1c65e"/><stop offset=".55" stop-color="#b8862b"/><stop offset=".75" stop-color="#ffe39a"/><stop offset="1" stop-color="#8c6118"/></linearGradient>
+<linearGradient id="goldV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".45" stop-color="#e9b949"/><stop offset=".6" stop-color="#a8741c"/><stop offset="1" stop-color="#f3cf78"/></linearGradient>
+<linearGradient id="coinSide" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a5212"/><stop offset=".3" stop-color="#d9a742"/><stop offset=".65" stop-color="#ffe39a"/><stop offset="1" stop-color="#8c6118"/></linearGradient>
+<radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd98a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
+<radialGradient id="tl" cx=".15" cy=".1" r=".8"><stop offset="0" stop-color="#7aa2ff" stop-opacity=".35"/><stop offset="1" stop-color="#7aa2ff" stop-opacity="0"/></radialGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfe0ff" stop-opacity=".32"/><stop offset=".5" stop-color="#9fb8ff" stop-opacity=".12"/><stop offset="1" stop-color="#cfe0ff" stop-opacity=".22"/></linearGradient>
+<filter id="blur8"><feGaussianBlur stdDeviation="8"/></filter><filter id="blur20"><feGaussianBlur stdDeviation="20"/></filter>
+<filter id="shadow"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000" flood-opacity=".5"/></filter>
+</defs>
+
+<rect width="1024" height="1024" fill="url(#tl)"/>
+<g stroke="#ffffff" stroke-opacity=".035" stroke-width="2"><path d="M0 128H1024M0 256H1024M0 384H1024M0 640H1024M0 768H1024M0 896H1024M128 0V1024M256 0V1024M896 0V1024M768 0V1024"/></g>
+<ellipse cx="512" cy="660" rx="300" ry="250" fill="url(#glow)" opacity=".75"/>
+<g filter="url(#shadow)" transform="translate(512,500) scale(.88) translate(-512,-512)">
+<rect x="236" y="222" width="22" height="580" rx="11" fill="url(#goldV)"/><rect x="766" y="222" width="22" height="580" rx="11" fill="url(#goldV)"/>
+<!-- ガラスの奥の壁（厚み） -->
+<path d="M300 244 H724 C724 404 552 452 532 512 C552 572 724 620 724 780 H300 C300 620 472 572 492 512 C472 452 300 404 300 244 Z" fill="#0a1d4a" opacity=".55"/>
+<path d="M286 236 H738 C738 404 560 452 540 512 C560 572 738 620 738 788 H286 C286 620 464 572 484 512 C464 452 286 404 286 236 Z" fill="url(#glass)" stroke="#e8f0ff" stroke-opacity=".6" stroke-width="7"/>
+<!-- 上：残りの金の砂と金砂子 -->
+<path d="M396 412 H628 C596 446 550 468 512 506 C474 468 428 446 396 412 Z" fill="url(#goldV)"/>
+<path d="M396 412 H628" stroke="#fff3c8" stroke-opacity=".7" stroke-width="4"/>
+<g fill="#ffe7a6"><circle cx="372" cy="318" r="4" opacity=".8"/><circle cx="612" cy="300" r="3" opacity=".7"/><circle cx="520" cy="352" r="3.5" opacity=".75"/><circle cx="664" cy="352" r="2.5" opacity=".6"/><circle cx="446" cy="372" r="2.5" opacity=".6"/>
+<path d="M560 282 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5z" opacity=".9"/></g>
+<!-- 落ちていく小さな金貨 -->
+<g><ellipse cx="512" cy="548" rx="15" ry="6" fill="url(#gold)" stroke="#fff3c8" stroke-opacity=".6" stroke-width="1.5" transform="rotate(-18 512 548)"/>
+<ellipse cx="514" cy="588" rx="13" ry="5" fill="url(#gold)" transform="rotate(22 514 588)"/>
+<ellipse cx="511" cy="624" rx="11" ry="4.5" fill="url(#gold)" opacity=".9" transform="rotate(-10 511 624)"/></g>
+<!-- 下：積み上がる金貨 -->
+<g><rect x="356" y="744" width="312" height="24" fill="url(#coinSide)"/><ellipse cx="512" cy="768" rx="156" ry="36" fill="#5e3f0c"/><ellipse cx="512" cy="744" rx="156" ry="36" fill="url(#gold)" stroke="#fff3c8" stroke-opacity=".6" stroke-width="3"/><ellipse cx="512" cy="744" rx="140" ry="31" fill="none" stroke="#8c6118" stroke-opacity=".35" stroke-width="3"/></g>
+<g><rect x="356" y="714" width="304" height="24" fill="url(#coinSide)"/><ellipse cx="508" cy="738" rx="152" ry="35" fill="#5e3f0c"/><ellipse cx="508" cy="714" rx="152" ry="35" fill="url(#gold)" stroke="#fff3c8" stroke-opacity=".6" stroke-width="3"/><ellipse cx="508" cy="714" rx="136" ry="30" fill="none" stroke="#8c6118" stroke-opacity=".35" stroke-width="3"/></g>
+<g><rect x="370" y="684" width="292" height="24" fill="url(#coinSide)"/><ellipse cx="516" cy="708" rx="146" ry="34" fill="#5e3f0c"/><ellipse cx="516" cy="684" rx="146" ry="34" fill="url(#gold)" stroke="#fff3c8" stroke-opacity=".6" stroke-width="3"/><ellipse cx="516" cy="684" rx="130" ry="29" fill="none" stroke="#8c6118" stroke-opacity=".35" stroke-width="3"/></g>
+<g><rect x="370" y="654" width="280" height="24" fill="url(#coinSide)"/><ellipse cx="510" cy="678" rx="140" ry="33" fill="#5e3f0c"/><ellipse cx="510" cy="654" rx="140" ry="33" fill="url(#gold)" stroke="#fff3c8" stroke-opacity=".6" stroke-width="3"/><ellipse cx="510" cy="654" rx="124" ry="28" fill="none" stroke="#8c6118" stroke-opacity=".35" stroke-width="3"/></g>
+<g><rect x="382" y="624" width="264" height="24" fill="url(#coinSide)"/><ellipse cx="514" cy="648" rx="132" ry="31" fill="#5e3f0c"/><ellipse cx="514" cy="624" rx="132" ry="31" fill="url(#gold)" stroke="#fff3c8" stroke-opacity=".6" stroke-width="3"/><ellipse cx="514" cy="624" rx="116" ry="26" fill="none" stroke="#8c6118" stroke-opacity=".35" stroke-width="3"/></g>
+<text x="514" y="638" text-anchor="middle" font-family="Arial" font-weight="900" font-size="44" fill="#8c6118" opacity=".8">¥</text>
+<!-- ガラスのハイライトと反射 -->
+<path d="M318 262 C318 360 380 412 444 448" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="13" stroke-linecap="round"/>
+<path d="M318 772 C318 700 352 652 396 620" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="10" stroke-linecap="round"/>
+<path d="M712 270 C712 340 672 386 624 418" fill="none" stroke="#bcd0ff" stroke-opacity=".35" stroke-width="6" stroke-linecap="round"/>
+<rect x="204" y="188" width="616" height="56" rx="28" fill="url(#goldV)" stroke="#fff3c8" stroke-opacity=".65" stroke-width="3"/>
+<rect x="232" y="196" width="560" height="10" rx="5" fill="#fff8dc" opacity=".55"/>
+<rect x="204" y="780" width="616" height="56" rx="28" fill="url(#goldV)" stroke="#fff3c8" stroke-opacity=".65" stroke-width="3"/>
+<rect x="232" y="788" width="560" height="10" rx="5" fill="#fff8dc" opacity=".45"/>
+</g></svg></div></body></html>
