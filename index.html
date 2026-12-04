@@ -6,7 +6,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="CarryNavi">
 <meta name="theme-color" content="#071535">
-<link rel="apple-touch-icon" href="carry-icon-180.png">
+<link rel="apple-touch-icon" href="carry-icon-180.png?v=2">
+<link rel="icon" href="carry-favicon-32.png?v=2" sizes="32x32">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -160,7 +161,11 @@ h1{font-family:var(--serif);font-weight:700;font-size:23px;margin:0;letter-spaci
 .btn.ghost{background:var(--s1);color:var(--ink);border:1px solid var(--line2);box-shadow:none;font-weight:500}
 /* ===== フォーム ===== */
 .form{padding:14px}
-.pf{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.pf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pf>div{min-width:0}
+.pf input,.pf select{min-width:0;max-width:100%;box-sizing:border-box;-webkit-appearance:none;appearance:none}
+.pf input[type=date]{display:block;min-height:42px;text-align:left}
+.pf input[type=date]::-webkit-date-and-time-value{text-align:left;min-width:0}
 .pf .full{grid-column:1/-1}
 .pf label,.f label{font-size:10px;color:var(--mut);letter-spacing:.1em;display:block;margin-bottom:5px}
 .pf input,.pf select,.f input,.f select{width:100%;background:rgba(0,0,0,.35);border:1px solid var(--line2);color:var(--ink);border-radius:11px;padding:10px 11px;font-family:var(--mono);font-size:14px;outline:0}
@@ -324,17 +329,40 @@ h1{font-size:24px;letter-spacing:.06em;text-shadow:0 1px 0 #b8862b,0 2px 0 #8c61
 }
 @keyframes rise{from{transform:translateY(18px);opacity:0}to{transform:none;opacity:1}}
 @keyframes shine{0%,100%{opacity:.0}50%{opacity:.85}}
+/* 引き継ぎ（ヒキツギ） */
+.movecard{background:linear-gradient(180deg,rgba(255,231,166,.10),rgba(255,255,255,.03));border:1px solid rgba(226,181,88,.45);border-radius:var(--r);
+  -webkit-backdrop-filter:blur(20px) saturate(175%);backdrop-filter:blur(20px) saturate(175%);box-shadow:0 14px 36px rgba(0,5,25,.45)}
+.movecard .btn{width:auto;margin-top:0;padding:10px 16px}
+#tab-set textarea,.movecard textarea{background:rgba(5,15,42,.6);color:var(--ink);border:1px solid var(--line2);border-radius:12px;padding:8px;box-sizing:border-box}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,20px);max-width:min(92vw,460px);z-index:99;
+  background:rgba(7,21,53,.92);color:#ffe7a6;border:1px solid rgba(226,181,88,.55);border-radius:14px;padding:10px 14px;font-size:13px;line-height:1.6;
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 12px 30px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:.25s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+/* 折りたたみ（▼） */
+.sec.tg{cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+.sec.tg::after{content:"▼";margin-left:auto;font-size:11px;opacity:.8;transition:transform .2s}
+.sec.tg.closed::after{transform:rotate(-90deg)}
+.tg-hide{display:none!important}
+details.fold{margin:0}
+details.fold>summary.sec{cursor:pointer;list-style:none;user-select:none;-webkit-tap-highlight-color:transparent}
+details.fold>summary.sec::-webkit-details-marker{display:none}
+details.fold>summary.sec::after{content:"▼";margin-left:auto;font-size:11px;opacity:.8;transition:transform .2s}
+details.fold:not([open])>summary.sec::after{transform:rotate(-90deg)}
+details.fold>.foldbody{animation:fade .25s both}
+*,*::before,*::after{min-width:0}
 </style></head>
 <body><div class="wrap">
 <header>
   <div class="brand">
    <svg class="logo" viewBox="0 0 100 100" width="42" height="42" aria-hidden="true">
-    <defs><linearGradient id="lg" x1="0" y1="0" x2="0.2" y2="1"><stop offset="0" stop-color="#f6e4b8"/><stop offset="0.5" stop-color="#cda86a"/><stop offset="1" stop-color="#937138"/></linearGradient>
-    <linearGradient id="lgr" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#249e6c"/><stop offset="1" stop-color="#73ffbd"/></linearGradient></defs>
-    <circle cx="50" cy="50" r="30" fill="none" stroke="url(#lg)" stroke-width="3.4"/>
-    <path d="M30 64 L40 58 L49 61 L60 47 L70 39" fill="none" stroke="url(#lgr)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M70 39 L62 41 M70 39 L68 47" fill="none" stroke="url(#lgr)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="50" y="45" text-anchor="middle" dominant-baseline="middle" font-family="Arial,sans-serif" font-weight="900" font-size="38" fill="url(#lg)">¥</text>
+    <defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".45" stop-color="#e9b949"/><stop offset=".6" stop-color="#a8741c"/><stop offset="1" stop-color="#f3cf78"/></linearGradient>
+    <linearGradient id="lgl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfe0ff" stop-opacity=".45"/><stop offset="1" stop-color="#9fb8ff" stop-opacity=".15"/></linearGradient></defs>
+    <rect x="20" y="17" width="4" height="66" rx="2" fill="url(#lg)"/><rect x="76" y="17" width="4" height="66" rx="2" fill="url(#lg)"/>
+    <path d="M28 20 H72 C72 38 54 44 52 50 C54 56 72 62 72 80 H28 C28 62 46 56 48 50 C46 44 28 38 28 20 Z" fill="url(#lgl)" stroke="#e8f0ff" stroke-opacity=".65" stroke-width="1.6"/>
+    <path d="M38 38 H62 C58 42 54 44 50 49 C46 44 42 42 38 38 Z" fill="url(#lg)"/>
+    <ellipse cx="50" cy="75" rx="17" ry="4.5" fill="url(#lg)"/><ellipse cx="50" cy="71" rx="16" ry="4.2" fill="url(#lg)" stroke="#5e3f0c" stroke-opacity=".5" stroke-width=".8"/><ellipse cx="50" cy="67" rx="14.5" ry="3.8" fill="url(#lg)" stroke="#5e3f0c" stroke-opacity=".5" stroke-width=".8"/>
+    <circle cx="50" cy="56" r="1.6" fill="#f1c65e"/>
+    <rect x="16" y="13" width="68" height="7" rx="3.5" fill="url(#lg)"/><rect x="16" y="80" width="68" height="7" rx="3.5" fill="url(#lg)"/>
    </svg>
    <div><h1>キャリーナビ</h1><div class="sub">CARRY · SWAP · SWING 4H</div></div></div>
   <div class="hr"><span id="mkt" class="pill">―</span><span id="feed" class="pill">読み込み中…</span></div>
@@ -343,24 +371,26 @@ h1{font-size:24px;letter-spacing:.06em;text-shadow:0 1px 0 #b8862b,0 2px 0 #8c61
 <!-- ============ シグナル ============ -->
 <section class="tab on" id="tab-signal">
   <div id="warn"></div>
+  <div id="movebar"></div>
   <div id="hero"></div>
   <div class="tiles" id="tiles"></div>
-  <div class="sec" id="secFx">FX Navi 連携</div>
+  <div class="sec tg" data-for="#link" id="secFx">FX Navi 連携</div>
   <div class="glass lk" id="link"></div>
-  <div class="sec" id="secXm">株×FX 連動（4アプリ）</div>
+  <div class="sec tg" data-for="#xmarket" id="secXm">株×FX 連動（4アプリ）</div>
   <div class="glass" id="xmarket" data-app="carry" style="padding:14px"></div>
-  <div class="sec" id="secRank">金利差ランキング（キャリー対リスク順）</div>
+  <div class="sec tg" data-open="1" data-for="#ranking,#rankNote" id="secRank">金利差ランキング（キャリー対リスク順）</div>
   <div class="glass rank" id="ranking"></div>
   <div class="note" id="rankNote">C/R＝金利差 ÷ 年率ボラ。高いほど「金利差のわりに値動きが穏やか」。過去ボラ基準のため、新興国の急落・減価(尾部)リスクは測りきれません。</div>
-  <div class="sec" id="secPairs">ペア別シグナル</div>
+  <div class="sec tg" data-open="1" data-for="#pairs" id="secPairs">ペア別シグナル</div>
   <div id="pairs"></div>
 </section>
 
 <!-- ============ ポジション ============ -->
 <section class="tab" id="tab-pos">
   <div class="tiles" id="postiles"></div>
-  <div class="sec">ポジションを登録</div>
-  <div class="glass form">
+  <details class="fold" data-fold="pos_form">
+  <summary class="sec">ポジションを登録</summary>
+  <div class="glass form foldbody">
     <div class="pf">
       <div><label>ペア</label><select id="pfSym"></select></div>
       <div><label>数量（万通貨）</label><input id="pfLot" type="number" inputmode="decimal" step="any" value="1"></div>
@@ -373,20 +403,24 @@ h1{font-size:24px;letter-spacing:.06em;text-shadow:0 1px 0 #b8862b,0 2px 0 #8c61
     <div class="hint" id="pfSize" style="margin-top:8px"></div>
     <button class="btn" id="pfAdd" type="button">ポジションを追加</button>
   </div>
-  <div class="sec">保有中</div>
+  </details>
+  <div class="sec tg" data-open="1" data-for="#poslist" id="secPos">保有中</div>
   <div id="poslist"></div>
-  <div class="note">想定日数は carry_status.json の実測値（直近シグナルでTP/SLに先に当たった中央値）。無いペアのみ「拡散＋金利差ドリフト」モデルの推定です。スワップは金利差からの理論概算で、実際の付与額とは異なります。GitHub保存を設定すると、<b>TP/SLに届いた時と、保有ペアが「様子見（下落中）」に転じた時（📉決済検討）に、毎時の自動実行がLINEで1回お知らせ</b>します（市場オープン中のみ）。未設定ならこの端末だけに保存されます。</div>
+  <details class="fold" data-fold="pos_note">
+  <summary class="sec">注意事項</summary>
+  <div class="note foldbody">想定日数は carry_status.json の実測値（直近シグナルでTP/SLに先に当たった中央値）。無いペアのみ「拡散＋金利差ドリフト」モデルの推定です。スワップは金利差からの理論概算で、実際の付与額とは異なります。GitHub保存を設定すると、<b>TP/SLに届いた時と、保有ペアが「様子見（下落中）」に転じた時（📉決済検討）に、毎時の自動実行がLINEで1回お知らせ</b>します（市場オープン中のみ）。未設定ならこの端末だけに保存されます。</div>
+  </details>
 </section>
 
 <!-- ============ ペア一覧 ============ -->
 <section class="tab" id="tab-pairs">
-  <div class="sec">GMOクリック証券FX 取扱ペア</div>
-  <div class="legend">
+  <div class="sec tg" data-open="1" data-for="#legendBox,#universe">GMOクリック証券FX 取扱ペア</div>
+  <div class="legend" id="legendBox">
     <span class="badge b-carry">キャリー対象</span><span class="badge b-notifier">Notifier担当</span>
     <span class="badge b-none">対象外</span><span class="badge b-nodata">価格取得不可</span></div>
   <div id="universe"></div>
-  <div class="sec">おすすめ追加ペア</div>
-  <div class="glass recbox">
+  <div class="sec tg" data-for="#recBox">おすすめ追加ペア</div>
+  <div class="glass recbox" id="recBox">
     <b>AUD/NZD を追加しました。</b><br>
     ・金利差 <b id="recDiff">+2.10%</b>（豪4.85% − NZ2.75%）で、買いでプラススワップ。<br>
     ・<b>円を介さない</b>ため、FX-Signal-Notifier（USD/EUR/GBP/AUD円）と値動きの相関が低く、リスクが重なりにくい。<br>
@@ -397,15 +431,18 @@ h1{font-size:24px;letter-spacing:.06em;text-shadow:0 1px 0 #b8862b,0 2px 0 #8c61
 
 <!-- ============ 設定 ============ -->
 <section class="tab" id="tab-set">
-  <div class="sec">ライブ価格</div>
-  <div class="glass form">
+  <details class="fold" data-fold="set_live">
+  <summary class="sec">ライブ価格</summary>
+  <div class="glass form foldbody">
     <div class="f"><label>ライブ価格 Worker URL</label><input id="wkUrl" type="url" inputmode="url" placeholder="https://xxxx.workers.dev"></div>
     <div class="nbtns"><button class="nbtn go" id="wkSave" type="button">保存して接続</button><button class="nbtn" id="wkClear" type="button">解除</button></div>
     <div class="hint" id="wkMsg" style="margin-top:10px"></div>
     <div class="hint" style="margin-top:8px">GMOのAPIはブラウザから直接呼べないため、中継用のCloudflare Workerが必要です。FX Navi用のWorkerのURLがそのまま使えます。無い場合は <b>worker/carry-proxy.js</b> を貼って作成（無料）。設定すると価格が15秒ごと、判定が約3分ごとに更新されます。</div>
   </div>
-  <div class="sec">資金とリスク</div>
-  <div class="glass form">
+  </details>
+  <details class="fold" data-fold="set_cfg">
+  <summary class="sec">資金とリスク</summary>
+  <div class="glass form foldbody">
     <div class="f3 f">
       <div><label>共通資金（円）</label><input id="cfEq" type="number" inputmode="numeric" step="any"></div>
       <div><label>リスク（%）</label><input id="cfRisk" type="number" inputmode="decimal" step="0.1"></div>
@@ -415,14 +452,27 @@ h1{font-size:24px;letter-spacing:.06em;text-shadow:0 1px 0 #b8862b,0 2px 0 #8c61
     <div class="hint" style="margin-top:6px">💡 <b>資金はFX Naviと共通（1つの財布）</b>です。両アプリに同じ金額を入れれば合算（2倍）にはなりません。どちらかで変えると、新しい方の金額がもう一方にも自動で反映されます（GitHub保存の設定が必要）。</div>
     <div id="eqSrc" class="hint" style="margin-top:6px"></div>
   </div>
-  <div class="sec">保有の保存（GitHub）</div>
-  <div class="glass form">
+  </details>
+  <details class="fold" data-fold="set_gh">
+  <summary class="sec">保有の保存（GitHub）</summary>
+  <div class="glass form foldbody">
     <div class="f"><label>GitHubトークン（Carry-Naviに書き込めるもの）</label><input id="ghTok" type="password" autocomplete="off" placeholder="github_pat_… / ghp_…"></div>
     <div class="nbtns"><button class="nbtn go" id="ghSave" type="button">保存して同期</button><button class="nbtn" id="ghClear" type="button">解除</button></div>
     <div class="hint" id="ghMsg" style="margin-top:10px"></div>
     <div class="hint" style="margin-top:8px">保有ポジションと共通資金を <b>carry_positions.json</b> に保存し、FX Naviが証拠金の計算に使います。トークンが無いと保有はこの端末だけに残り、<b>FX Navi側の推奨数量にCarryの保有が反映されません</b>。FX Naviのトークンが両リポジトリに使えるなら同じものでOKです（トークンはこの端末にだけ保存）。</div>
   </div>
-  <div class="sec">通知</div>
+  </details>
+  <details class="fold" data-fold="set_move">
+  <summary class="sec">アプリの入れ直し（引き継ぎ）</summary>
+  <div class="glass form foldbody">
+    <div class="hint" style="line-height:1.75;margin:0 0 10px">アイコンを新しくする時などにホーム画面へ追加し直しても、<b>Worker URL・GitHubトークン・資金設定・保有ポジション</b>をそのまま運べます。<br>
+      ① ここで「コピー」 → ② Safariで開いて「ホーム画面に追加」 → ③ 新しいアプリで「貼り付け」 → ④ 中身が戻ったのを確かめてから古いアプリを削除<br>
+      コードはこの端末のクリップボードだけを通ります（ファイルにも外にも出しません）。トークンを含むため<b>LINEなどには貼らないでください。</b></div>
+    <div class="nbtns"><button class="nbtn go" type="button" onclick="Move.copy()">📦 引き継ぎコードをコピー</button><button class="nbtn" type="button" onclick="Move.paste('movepaste_s')">📥 貼り付けて引き継ぐ</button></div>
+    <textarea id="movepaste_s" rows="3" placeholder="自動で読めない時は、ここに長押しで貼り付けてから「貼り付けて引き継ぐ」" style="display:none;width:100%;margin-top:10px;font-size:12px"></textarea>
+  </div>
+  </details>
+  <div class="sec tg" data-open="1" data-for="#ncfg">通知</div>
   <details class="glass ncfg" id="ncfg">
     <summary>通知設定 <span class="nstate" id="ncfgState">確認中…</span></summary>
     <div class="ncfgbody">
@@ -446,7 +496,26 @@ h1{font-size:24px;letter-spacing:.06em;text-shadow:0 1px 0 #b8862b,0 2px 0 #8c61
   <button class="tb" data-tab="set" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>設定</button>
 </nav></div>
 
+<script src="carry-move.js?v=1"></script>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
+function toast(m){const t=document.getElementById('toast');if(!t)return alert(m);t.textContent=m;t.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('on'),3600);}
+window.Move=createMove({appName:'キャリーナビ',codePrefix:'CARRYNAVI-MOVE1:',keyPrefixes:['carry_'],
+  isFresh:()=>!localStorage.getItem('carry_gh')&&!localStorage.getItem('carry_worker')&&!localStorage.getItem('carry_positions')&&!localStorage.getItem('carry_cfg'),
+  notify:toast});
+document.addEventListener('DOMContentLoaded',()=>Move.renderBar('movebar'));
+/* 折りたたみ（見出し▼）: 開閉を端末に記憶。universe は描画のたびに作り直されるため委譲で処理 */
+function tgTargets(h){const f=h.dataset.for;if(f==='next')return[h.nextElementSibling].filter(Boolean);return f.split(',').map(q=>document.querySelector(q)).filter(Boolean);}
+function tgKey(h){return 'carry_fold_'+(h.dataset.key||h.id||h.dataset.for.replace(/[^a-z]/gi,''));}
+function tgApply(h,open){h.classList.toggle('closed',!open);tgTargets(h).forEach(e=>e.classList.toggle('tg-hide',!open));}
+function tgInit(root){(root||document).querySelectorAll('.sec.tg').forEach(h=>{let o=h.dataset.open==='1';try{const v=localStorage.getItem(tgKey(h));if(v!==null)o=v==='1';}catch(e){}tgApply(h,o);});}
+document.addEventListener('click',e=>{const h=e.target.closest&&e.target.closest('.sec.tg');if(!h)return;const o=h.classList.contains('closed');tgApply(h,o);try{localStorage.setItem(tgKey(h),o?'1':'0');}catch(_){}});
+window.tgInit=tgInit;tgInit();
+/* 折りたたみ: 開閉を端末に記憶（既定は閉じる） */
+(function(){document.querySelectorAll('details.fold[data-fold]').forEach(d=>{const k='carry_fold_'+d.dataset.fold;
+  try{if(localStorage.getItem(k)==='1')d.open=true;}catch(e){}
+  d.addEventListener('toggle',()=>{try{localStorage.setItem(k,d.open?'1':'0');}catch(e){}});});})();
+
 const $=s=>document.querySelector(s);
 // ライブ価格Worker URL（設定画面から端末に保存できます。ここに直書きしてもOK）
 const LIVE_PRICE_URL = "";
@@ -774,11 +843,12 @@ function universe(){
   const cls={carry:'b-carry',notifier:'b-notifier',none:'b-none',nodata:'b-nodata'},lab={carry:'対象',notifier:'Notifier',none:'対象外',nodata:'取得不可'};
   $('#universe').innerHTML=order.map(([k,t])=>{
     const rows=U.filter(u=>u.role===k);if(!rows.length)return'';
-    return`<div class="sec" style="margin-top:14px">${t}（${rows.length}）</div><div class="glass grp">`+rows.map(u=>{
+    return`<div class="sec tg" data-open="1" data-key="uni_${k}" data-for="next" style="margin-top:14px">${t}（${rows.length}）</div><div class="glass grp">`+rows.map(u=>{
       const p=findPair(u.symbol),[vc,vt]=p?(vmap[p.vcls]||vmap.none):['',''];
       return`<div class="ur"${p?` data-go="${u.symbol}" style="cursor:pointer"`:''}>${flags(u.symbol)}<div class="t">${slash(u.symbol)}<small>${esc(u.note)}</small></div>
         ${p?`<span class="vchip ${vc}">${vt}</span>`:`<span class="badge ${cls[k]}">${lab[k]}</span>`}</div>`;}).join('')+`</div>`;
   }).join('');
+  tgInit($('#universe'));
   const a=findPair('AUD_NZD');if(a)$('#recDiff').textContent=sg(a.diff)+Math.abs(a.diff).toFixed(2)+'%';
 }
 
@@ -798,7 +868,7 @@ function renderPos(){
   const box=$('#poslist');if(!box||!S)return;
   const arr=posLoad();
   let totPnl=0,totSwap=0;
-  if(!arr.length){box.innerHTML='<div class="glass empty">保有ポジションはまだありません。<br>上のフォーム、またはシグナルのカードから登録できます。</div>';$('#postiles').innerHTML='';return;}
+  if(!arr.length){box.innerHTML='<div class="glass empty">保有ポジションはまだありません。<br>上の「ポジションを登録」、またはシグナルのカードから登録できます。</div>';$('#postiles').innerHTML='';return;}
   box.innerHTML=arr.map((q,i)=>{
     const p=findPair(q.sym),cur=nowPrice(q.sym),units=q.lot*10000,qq=qjSym(q.sym);
     const held=Math.max(0,Math.floor((Date.now()-new Date(q.date+'T00:00:00+09:00').getTime())/864e5));
