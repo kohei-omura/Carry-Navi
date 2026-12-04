@@ -339,6 +339,10 @@ h1{font-size:24px;letter-spacing:.06em;text-shadow:0 1px 0 #b8862b,0 2px 0 #8c61
   -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 12px 30px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:.25s}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 /* 折りたたみ（▼） */
+.sec.tg{cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+.sec.tg::after{content:"▼";margin-left:auto;font-size:11px;opacity:.8;transition:transform .2s}
+.sec.tg.closed::after{transform:rotate(-90deg)}
+.tg-hide{display:none!important}
 details.fold{margin:0}
 details.fold>summary.sec{cursor:pointer;list-style:none;user-select:none;-webkit-tap-highlight-color:transparent}
 details.fold>summary.sec::-webkit-details-marker{display:none}
@@ -370,14 +374,14 @@ details.fold>.foldbody{animation:fade .25s both}
   <div id="movebar"></div>
   <div id="hero"></div>
   <div class="tiles" id="tiles"></div>
-  <div class="sec" id="secFx">FX Navi 連携</div>
+  <div class="sec tg" data-for="#link" id="secFx">FX Navi 連携</div>
   <div class="glass lk" id="link"></div>
-  <div class="sec" id="secXm">株×FX 連動（4アプリ）</div>
+  <div class="sec tg" data-for="#xmarket" id="secXm">株×FX 連動（4アプリ）</div>
   <div class="glass" id="xmarket" data-app="carry" style="padding:14px"></div>
-  <div class="sec" id="secRank">金利差ランキング（キャリー対リスク順）</div>
+  <div class="sec tg" data-open="1" data-for="#ranking,#rankNote" id="secRank">金利差ランキング（キャリー対リスク順）</div>
   <div class="glass rank" id="ranking"></div>
   <div class="note" id="rankNote">C/R＝金利差 ÷ 年率ボラ。高いほど「金利差のわりに値動きが穏やか」。過去ボラ基準のため、新興国の急落・減価(尾部)リスクは測りきれません。</div>
-  <div class="sec" id="secPairs">ペア別シグナル</div>
+  <div class="sec tg" data-open="1" data-for="#pairs" id="secPairs">ペア別シグナル</div>
   <div id="pairs"></div>
 </section>
 
@@ -400,7 +404,7 @@ details.fold>.foldbody{animation:fade .25s both}
     <button class="btn" id="pfAdd" type="button">ポジションを追加</button>
   </div>
   </details>
-  <div class="sec">保有中</div>
+  <div class="sec tg" data-open="1" data-for="#poslist" id="secPos">保有中</div>
   <div id="poslist"></div>
   <details class="fold" data-fold="pos_note">
   <summary class="sec">注意事項</summary>
@@ -410,13 +414,13 @@ details.fold>.foldbody{animation:fade .25s both}
 
 <!-- ============ ペア一覧 ============ -->
 <section class="tab" id="tab-pairs">
-  <div class="sec">GMOクリック証券FX 取扱ペア</div>
-  <div class="legend">
+  <div class="sec tg" data-open="1" data-for="#legendBox,#universe">GMOクリック証券FX 取扱ペア</div>
+  <div class="legend" id="legendBox">
     <span class="badge b-carry">キャリー対象</span><span class="badge b-notifier">Notifier担当</span>
     <span class="badge b-none">対象外</span><span class="badge b-nodata">価格取得不可</span></div>
   <div id="universe"></div>
-  <div class="sec">おすすめ追加ペア</div>
-  <div class="glass recbox">
+  <div class="sec tg" data-for="#recBox">おすすめ追加ペア</div>
+  <div class="glass recbox" id="recBox">
     <b>AUD/NZD を追加しました。</b><br>
     ・金利差 <b id="recDiff">+2.10%</b>（豪4.85% − NZ2.75%）で、買いでプラススワップ。<br>
     ・<b>円を介さない</b>ため、FX-Signal-Notifier（USD/EUR/GBP/AUD円）と値動きの相関が低く、リスクが重なりにくい。<br>
@@ -468,7 +472,7 @@ details.fold>.foldbody{animation:fade .25s both}
     <textarea id="movepaste_s" rows="3" placeholder="自動で読めない時は、ここに長押しで貼り付けてから「貼り付けて引き継ぐ」" style="display:none;width:100%;margin-top:10px;font-size:12px"></textarea>
   </div>
   </details>
-  <div class="sec">通知</div>
+  <div class="sec tg" data-open="1" data-for="#ncfg">通知</div>
   <details class="glass ncfg" id="ncfg">
     <summary>通知設定 <span class="nstate" id="ncfgState">確認中…</span></summary>
     <div class="ncfgbody">
@@ -500,6 +504,13 @@ window.Move=createMove({appName:'キャリーナビ',codePrefix:'CARRYNAVI-MOVE1
   isFresh:()=>!localStorage.getItem('carry_gh')&&!localStorage.getItem('carry_worker')&&!localStorage.getItem('carry_positions')&&!localStorage.getItem('carry_cfg'),
   notify:toast});
 document.addEventListener('DOMContentLoaded',()=>Move.renderBar('movebar'));
+/* 折りたたみ（見出し▼）: 開閉を端末に記憶。universe は描画のたびに作り直されるため委譲で処理 */
+function tgTargets(h){const f=h.dataset.for;if(f==='next')return[h.nextElementSibling].filter(Boolean);return f.split(',').map(q=>document.querySelector(q)).filter(Boolean);}
+function tgKey(h){return 'carry_fold_'+(h.dataset.key||h.id||h.dataset.for.replace(/[^a-z]/gi,''));}
+function tgApply(h,open){h.classList.toggle('closed',!open);tgTargets(h).forEach(e=>e.classList.toggle('tg-hide',!open));}
+function tgInit(root){(root||document).querySelectorAll('.sec.tg').forEach(h=>{let o=h.dataset.open==='1';try{const v=localStorage.getItem(tgKey(h));if(v!==null)o=v==='1';}catch(e){}tgApply(h,o);});}
+document.addEventListener('click',e=>{const h=e.target.closest&&e.target.closest('.sec.tg');if(!h)return;const o=h.classList.contains('closed');tgApply(h,o);try{localStorage.setItem(tgKey(h),o?'1':'0');}catch(_){}});
+window.tgInit=tgInit;tgInit();
 /* 折りたたみ: 開閉を端末に記憶（既定は閉じる） */
 (function(){document.querySelectorAll('details.fold[data-fold]').forEach(d=>{const k='carry_fold_'+d.dataset.fold;
   try{if(localStorage.getItem(k)==='1')d.open=true;}catch(e){}
@@ -832,11 +843,12 @@ function universe(){
   const cls={carry:'b-carry',notifier:'b-notifier',none:'b-none',nodata:'b-nodata'},lab={carry:'対象',notifier:'Notifier',none:'対象外',nodata:'取得不可'};
   $('#universe').innerHTML=order.map(([k,t])=>{
     const rows=U.filter(u=>u.role===k);if(!rows.length)return'';
-    return`<div class="sec" style="margin-top:14px">${t}（${rows.length}）</div><div class="glass grp">`+rows.map(u=>{
+    return`<div class="sec tg" data-open="1" data-key="uni_${k}" data-for="next" style="margin-top:14px">${t}（${rows.length}）</div><div class="glass grp">`+rows.map(u=>{
       const p=findPair(u.symbol),[vc,vt]=p?(vmap[p.vcls]||vmap.none):['',''];
       return`<div class="ur"${p?` data-go="${u.symbol}" style="cursor:pointer"`:''}>${flags(u.symbol)}<div class="t">${slash(u.symbol)}<small>${esc(u.note)}</small></div>
         ${p?`<span class="vchip ${vc}">${vt}</span>`:`<span class="badge ${cls[k]}">${lab[k]}</span>`}</div>`;}).join('')+`</div>`;
   }).join('');
+  tgInit($('#universe'));
   const a=findPair('AUD_NZD');if(a)$('#recDiff').textContent=sg(a.diff)+Math.abs(a.diff).toFixed(2)+'%';
 }
 
