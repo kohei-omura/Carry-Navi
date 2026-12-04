@@ -325,6 +325,15 @@ h1{font-size:24px;letter-spacing:.06em;text-shadow:0 1px 0 #b8862b,0 2px 0 #8c61
 }
 @keyframes rise{from{transform:translateY(18px);opacity:0}to{transform:none;opacity:1}}
 @keyframes shine{0%,100%{opacity:.0}50%{opacity:.85}}
+/* 引き継ぎ（ヒキツギ） */
+.movecard{background:linear-gradient(180deg,rgba(255,231,166,.10),rgba(255,255,255,.03));border:1px solid rgba(226,181,88,.45);border-radius:var(--r);
+  -webkit-backdrop-filter:blur(20px) saturate(175%);backdrop-filter:blur(20px) saturate(175%);box-shadow:0 14px 36px rgba(0,5,25,.45)}
+.movecard .btn{width:auto;margin-top:0;padding:10px 16px}
+#tab-set textarea,.movecard textarea{background:rgba(5,15,42,.6);color:var(--ink);border:1px solid var(--line2);border-radius:12px;padding:8px;box-sizing:border-box}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,20px);max-width:min(92vw,460px);z-index:99;
+  background:rgba(7,21,53,.92);color:#ffe7a6;border:1px solid rgba(226,181,88,.55);border-radius:14px;padding:10px 14px;font-size:13px;line-height:1.6;
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 12px 30px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:.25s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
 </style></head>
 <body><div class="wrap">
 <header>
@@ -346,6 +355,7 @@ h1{font-size:24px;letter-spacing:.06em;text-shadow:0 1px 0 #b8862b,0 2px 0 #8c61
 <!-- ============ シグナル ============ -->
 <section class="tab on" id="tab-signal">
   <div id="warn"></div>
+  <div id="movebar"></div>
   <div id="hero"></div>
   <div class="tiles" id="tiles"></div>
   <div class="sec" id="secFx">FX Navi 連携</div>
@@ -425,6 +435,14 @@ h1{font-size:24px;letter-spacing:.06em;text-shadow:0 1px 0 #b8862b,0 2px 0 #8c61
     <div class="hint" id="ghMsg" style="margin-top:10px"></div>
     <div class="hint" style="margin-top:8px">保有ポジションと共通資金を <b>carry_positions.json</b> に保存し、FX Naviが証拠金の計算に使います。トークンが無いと保有はこの端末だけに残り、<b>FX Navi側の推奨数量にCarryの保有が反映されません</b>。FX Naviのトークンが両リポジトリに使えるなら同じものでOKです（トークンはこの端末にだけ保存）。</div>
   </div>
+  <div class="sec">アプリの入れ直し（引き継ぎ）</div>
+  <div class="glass form">
+    <div class="hint" style="line-height:1.75;margin:0 0 10px">アイコンを新しくする時などにホーム画面へ追加し直しても、<b>Worker URL・GitHubトークン・資金設定・保有ポジション</b>をそのまま運べます。<br>
+      ① ここで「コピー」 → ② Safariで開いて「ホーム画面に追加」 → ③ 新しいアプリで「貼り付け」 → ④ 中身が戻ったのを確かめてから古いアプリを削除<br>
+      コードはこの端末のクリップボードだけを通ります（ファイルにも外にも出しません）。トークンを含むため<b>LINEなどには貼らないでください。</b></div>
+    <div class="nbtns"><button class="nbtn go" type="button" onclick="Move.copy()">📦 引き継ぎコードをコピー</button><button class="nbtn" type="button" onclick="Move.paste('movepaste_s')">📥 貼り付けて引き継ぐ</button></div>
+    <textarea id="movepaste_s" rows="3" placeholder="自動で読めない時は、ここに長押しで貼り付けてから「貼り付けて引き継ぐ」" style="display:none;width:100%;margin-top:10px;font-size:12px"></textarea>
+  </div>
   <div class="sec">通知</div>
   <details class="glass ncfg" id="ncfg">
     <summary>通知設定 <span class="nstate" id="ncfgState">確認中…</span></summary>
@@ -449,7 +467,14 @@ h1{font-size:24px;letter-spacing:.06em;text-shadow:0 1px 0 #b8862b,0 2px 0 #8c61
   <button class="tb" data-tab="set" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>設定</button>
 </nav></div>
 
+<script src="carry-move.js?v=1"></script>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
+function toast(m){const t=document.getElementById('toast');if(!t)return alert(m);t.textContent=m;t.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('on'),3600);}
+window.Move=createMove({appName:'キャリーナビ',codePrefix:'CARRYNAVI-MOVE1:',keyPrefixes:['carry_'],
+  isFresh:()=>!localStorage.getItem('carry_gh')&&!localStorage.getItem('carry_worker')&&!localStorage.getItem('carry_positions')&&!localStorage.getItem('carry_cfg'),
+  notify:toast});
+document.addEventListener('DOMContentLoaded',()=>Move.renderBar('movebar'));
 const $=s=>document.querySelector(s);
 // ライブ価格Worker URL（設定画面から端末に保存できます。ここに直書きしてもOK）
 const LIVE_PRICE_URL = "";
