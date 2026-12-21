@@ -1,5 +1,5 @@
 {
-  "price_ts": "2026-12-21T08:43:18.171927Z",
+  "price_ts": "2026-12-21T18:49:46.758858Z",
   "rates": {
     "JPY": 1.25,
     "TRY": 36.0,
@@ -132,7 +132,7 @@
       "note": "GMOコインAPIに無く価格取得不可"
     }
   ],
-  "generated_at": "2026-12-21 17:43 JST",
+  "generated_at": "2026-12-22 03:49 JST",
   "market_open": true,
   "mode": "swing-4H",
   "rate_asof": "2026-11-04",
@@ -140,14 +140,14 @@
   "pairs": [
     {
       "symbol": "TRY_JPY",
-      "price": 3.134,
-      "ef": 3.139026858234148,
-      "es": 3.1424202998726005,
-      "rsi": 42.3,
-      "adx": 51.7,
-      "atr": 0.008689,
-      "atr_pct": 0.28,
-      "vol": 6.0,
+      "price": 3.135,
+      "ef": 3.138335495159702,
+      "es": 3.141900973077602,
+      "rsi": 44.3,
+      "adx": 53.4,
+      "atr": 0.008228,
+      "atr_pct": 0.26,
+      "vol": 5.9,
       "diff": 34.75,
       "foreign_rate": 36.0,
       "base": "TRY",
@@ -155,25 +155,23 @@
       "quote_rate": 1.25,
       "carry_dir": "買い",
       "swap_sign": "+",
-      "ctr": 5.838,
-      "trend": -0.207,
+      "ctr": 5.882,
+      "trend": -0.184,
       "verdict": "買い寄り（押し目検討）",
       "vcls": "soft",
       "risk": true,
       "risk_note": "超高金利＝急落・減価リスク特大。少額・長期前提で",
-      "tp_price": 3.16007,
-      "sl_price": 3.11662,
-      "tp_pct": 0.83,
-      "sl_pct": -0.55,
+      "tp_price": 3.15968,
+      "sl_price": 3.11854,
+      "tp_pct": 0.79,
+      "sl_pct": -0.52,
       "reasons": [
         "金利差+34.75%",
         "EMA下(21/55)",
-        "RSI42",
-        "ADX52"
+        "RSI44",
+        "ADX53"
       ],
       "closes": [
-        3.135,
-        3.137,
         3.138,
         3.14,
         3.14,
@@ -231,11 +229,11 @@
         3.137,
         3.137,
         3.137,
-        3.134
+        3.133,
+        3.136,
+        3.135
       ],
       "ema_f_series": [
-        3.14158,
-        3.14116,
         3.14087,
         3.14079,
         3.14072,
@@ -293,11 +291,11 @@
         3.14006,
         3.13978,
         3.13953,
-        3.13903
+        3.13894,
+        3.13867,
+        3.13834
       ],
       "ema_s_series": [
-        3.14179,
-        3.14162,
         3.14149,
         3.14144,
         3.14139,
@@ -355,34 +353,36 @@
         3.14316,
         3.14294,
         3.14273,
-        3.14242
+        3.14238,
+        3.14216,
+        3.1419
       ],
-      "bid": 3.134,
-      "ask": 3.143,
+      "bid": 3.135,
+      "ask": 3.144,
       "qjpy": 1.0,
       "tp_winrate": 14,
       "hold_tp_h": 72,
       "hold_sl_h": 36,
-      "stats_n": 488,
+      "stats_n": 486,
       "swap_day_yen": 30,
       "swap_day_pct": 0.095,
       "swap_tp_yen": 90,
       "swap_tp_pct": 0.29,
-      "combo_tp_yen": 350,
-      "combo_tp_pct": 1.12,
-      "sl_loss_yen": 174,
-      "be_days": 5.8
+      "combo_tp_yen": 336,
+      "combo_tp_pct": 1.07,
+      "sl_loss_yen": 165,
+      "be_days": 5.5
     },
     {
       "symbol": "ZAR_JPY",
-      "price": 9.104,
-      "ef": 9.124558584743468,
-      "es": 9.159874128900041,
-      "rsi": 43.0,
-      "adx": 34.1,
-      "atr": 0.036833,
-      "atr_pct": 0.4,
-      "vol": 10.4,
+      "price": 9.118,
+      "ef": 9.123901159442386,
+      "es": 9.157140703312118,
+      "rsi": 46.6,
+      "adx": 33.9,
+      "atr": 0.035058,
+      "atr_pct": 0.38,
+      "vol": 10.2,
       "diff": 6.0,
       "foreign_rate": 7.25,
       "base": "ZAR",
@@ -390,25 +390,24 @@
       "quote_rate": 1.25,
       "carry_dir": "買い",
       "swap_sign": "+",
-      "ctr": 0.58,
-      "trend": -0.368,
+      "ctr": 0.588,
+      "trend": -0.266,
       "verdict": "様子見（下落中）",
       "vcls": "wait",
       "risk": true,
       "risk_note": "新興国通貨・尾部(急落)リスクあり",
-      "tp_price": 9.2145,
-      "sl_price": 9.03033,
-      "tp_pct": 1.21,
-      "sl_pct": -0.81,
+      "tp_price": 9.22317,
+      "sl_price": 9.04788,
+      "tp_pct": 1.15,
+      "sl_pct": -0.77,
       "reasons": [
         "金利差+6.00%",
         "EMA下(21/55)",
-        "RSI43",
+        "MACD+",
+        "RSI47",
         "ADX34"
       ],
       "closes": [
-        9.213,
-        9.214,
         9.229,
         9.248,
         9.196,
@@ -466,11 +465,11 @@
         9.094,
         9.116,
         9.1,
-        9.104
+        9.106,
+        9.122,
+        9.118
       ],
       "ema_f_series": [
-        9.2205,
-        9.2199,
         9.22073,
         9.22321,
         9.22074,
@@ -528,11 +527,11 @@
         9.1306,
         9.12928,
         9.12661,
-        9.12456
+        9.12474,
+        9.12449,
+        9.1239
       ],
       "ema_s_series": [
-        9.21065,
-        9.21077,
         9.21142,
         9.21273,
         9.21213,
@@ -590,34 +589,36 @@
         9.16602,
         9.16424,
         9.16194,
-        9.15987
+        9.15995,
+        9.15859,
+        9.15714
       ],
-      "bid": 9.104,
-      "ask": 9.113,
+      "bid": 9.118,
+      "ask": 9.127,
       "qjpy": 1.0,
       "tp_winrate": 24,
       "hold_tp_h": 68,
       "hold_sl_h": 44,
-      "stats_n": 490,
+      "stats_n": 488,
       "swap_day_yen": 15,
       "swap_day_pct": 0.016,
       "swap_tp_yen": 42,
       "swap_tp_pct": 0.05,
-      "combo_tp_yen": 1147,
-      "combo_tp_pct": 1.26,
-      "sl_loss_yen": 737,
-      "be_days": 49.2
+      "combo_tp_yen": 1094,
+      "combo_tp_pct": 1.2,
+      "sl_loss_yen": 701,
+      "be_days": 46.8
     },
     {
       "symbol": "MXN_JPY",
-      "price": 8.043,
-      "ef": 8.075402903334922,
-      "es": 8.105696064681378,
-      "rsi": 40.4,
-      "adx": 19.9,
-      "atr": 0.033925,
-      "atr_pct": 0.42,
-      "vol": 11.0,
+      "price": 8.099,
+      "ef": 8.082450934386486,
+      "es": 8.106504239808505,
+      "rsi": 52.2,
+      "adx": 18.0,
+      "atr": 0.03626,
+      "atr_pct": 0.45,
+      "vol": 11.2,
       "diff": 5.25,
       "foreign_rate": 6.5,
       "base": "MXN",
@@ -625,25 +626,24 @@
       "quote_rate": 1.25,
       "carry_dir": "買い",
       "swap_sign": "+",
-      "ctr": 0.475,
-      "trend": -0.307,
-      "verdict": "様子見（下落中）",
-      "vcls": "wait",
+      "ctr": 0.467,
+      "trend": -0.037,
+      "verdict": "買い寄り（押し目検討）",
+      "vcls": "soft",
       "risk": true,
       "risk_note": "新興国通貨・尾部(急落)リスクあり",
-      "tp_price": 8.14477,
-      "sl_price": 7.97515,
-      "tp_pct": 1.27,
-      "sl_pct": -0.84,
+      "tp_price": 8.20778,
+      "sl_price": 8.02648,
+      "tp_pct": 1.34,
+      "sl_pct": -0.9,
       "reasons": [
         "金利差+5.25%",
         "EMA下(21/55)",
-        "RSI40",
-        "ADX20"
+        "MACD+",
+        "RSI52",
+        "ADX18"
       ],
       "closes": [
-        8.077,
-        8.098,
         8.108,
         8.086,
         8.064,
@@ -701,11 +701,11 @@
         8.032,
         8.044,
         8.031,
-        8.043
+        8.068,
+        8.112,
+        8.099
       ],
       "ema_f_series": [
-        8.12512,
-        8.12266,
         8.12132,
         8.11811,
         8.11319,
@@ -763,11 +763,11 @@
         8.08735,
         8.08341,
         8.07864,
-        8.0754
+        8.07768,
+        8.0808,
+        8.08245
       ],
       "ema_s_series": [
-        8.16883,
-        8.1663,
         8.16422,
         8.16142,
         8.15794,
@@ -825,32 +825,34 @@
         8.11335,
         8.11087,
         8.10802,
-        8.1057
+        8.10659,
+        8.10678,
+        8.1065
       ],
-      "bid": 8.043,
-      "ask": 8.046,
+      "bid": 8.099,
+      "ask": 8.102,
       "qjpy": 1.0,
       "tp_winrate": 20,
       "hold_tp_h": 60,
       "hold_sl_h": 32,
-      "stats_n": 488,
+      "stats_n": 486,
       "swap_day_yen": 12,
       "swap_day_pct": 0.014,
       "swap_tp_yen": 29,
       "swap_tp_pct": 0.04,
-      "combo_tp_yen": 1047,
-      "combo_tp_pct": 1.3,
-      "sl_loss_yen": 678,
-      "be_days": 58.6
+      "combo_tp_yen": 1117,
+      "combo_tp_pct": 1.38,
+      "sl_loss_yen": 725,
+      "be_days": 62.3
     },
     {
       "symbol": "HUF_JPY",
-      "price": 0.469,
-      "ef": 0.46906281151706386,
-      "es": 0.4693891313735996,
-      "rsi": 49.5,
-      "adx": 52.9,
-      "atr": 0.003167,
+      "price": 0.471,
+      "ef": 0.4694741492627875,
+      "es": 0.469535347558214,
+      "rsi": 55.3,
+      "adx": 49.9,
+      "atr": 0.003196,
       "atr_pct": 0.68,
       "vol": 13.4,
       "diff": 4.25,
@@ -860,24 +862,23 @@
       "quote_rate": 1.25,
       "carry_dir": "買い",
       "swap_sign": "+",
-      "ctr": 0.317,
-      "trend": -0.016,
+      "ctr": 0.316,
+      "trend": 0.169,
       "verdict": "買い寄り（押し目検討）",
       "vcls": "soft",
       "risk": true,
       "risk_note": "新興国通貨・尾部(急落)リスクあり",
-      "tp_price": 0.4785,
-      "sl_price": 0.46267,
-      "tp_pct": 2.03,
-      "sl_pct": -1.35,
+      "tp_price": 0.48059,
+      "sl_price": 0.46461,
+      "tp_pct": 2.04,
+      "sl_pct": -1.36,
       "reasons": [
         "金利差+4.25%",
-        "RSI49",
-        "ADX53"
+        "MACD+",
+        "RSI55",
+        "ADX50"
       ],
       "closes": [
-        0.469,
-        0.47,
         0.469,
         0.47,
         0.471,
@@ -935,11 +936,11 @@
         0.467,
         0.47,
         0.469,
-        0.469
+        0.47,
+        0.471,
+        0.471
       ],
       "ema_f_series": [
-        0.46858,
-        0.46871,
         0.46874,
         0.46885,
         0.46905,
@@ -997,11 +998,11 @@
         0.46898,
         0.46908,
         0.46907,
-        0.46906
+        0.46915,
+        0.46932,
+        0.46947
       ],
       "ema_s_series": [
-        0.46892,
-        0.46896,
         0.46896,
         0.469,
         0.46907,
@@ -1059,34 +1060,36 @@
         0.4694,
         0.46942,
         0.4694,
-        0.46939
+        0.46942,
+        0.46948,
+        0.46954
       ],
-      "bid": 0.469,
-      "ask": 0.474,
+      "bid": 0.471,
+      "ask": 0.477,
       "qjpy": 1.0,
       "tp_winrate": 17,
       "hold_tp_h": 84,
       "hold_sl_h": 30,
-      "stats_n": 396,
+      "stats_n": 394,
       "swap_day_yen": 1,
       "swap_day_pct": 0.012,
       "swap_tp_yen": 2,
       "swap_tp_pct": 0.04,
-      "combo_tp_yen": 97,
-      "combo_tp_pct": 2.07,
-      "sl_loss_yen": 63,
-      "be_days": 115.9
+      "combo_tp_yen": 98,
+      "combo_tp_pct": 2.08,
+      "sl_loss_yen": 64,
+      "be_days": 116.5
     },
     {
       "symbol": "NZD_JPY",
-      "price": 86.476,
-      "ef": 86.49405044189048,
-      "es": 86.60892736823948,
-      "rsi": 48.8,
-      "adx": 13.6,
-      "atr": 0.226651,
-      "atr_pct": 0.26,
-      "vol": 7.1,
+      "price": 86.73,
+      "ef": 86.55367053800114,
+      "es": 86.62553746540199,
+      "rsi": 57.6,
+      "adx": 11.9,
+      "atr": 0.219842,
+      "atr_pct": 0.25,
+      "vol": 6.9,
       "diff": 1.5,
       "foreign_rate": 2.75,
       "base": "NZD",
@@ -1094,26 +1097,24 @@
       "quote_rate": 1.25,
       "carry_dir": "買い",
       "swap_sign": "+",
-      "ctr": 0.212,
-      "trend": -0.009,
+      "ctr": 0.216,
+      "trend": 0.11,
       "verdict": "買い寄り（押し目検討）",
       "vcls": "soft",
       "risk": false,
       "risk_note": "",
-      "tp_price": 87.15595,
-      "sl_price": 86.0227,
-      "tp_pct": 0.79,
-      "sl_pct": -0.52,
+      "tp_price": 87.38952,
+      "sl_price": 86.29032,
+      "tp_pct": 0.76,
+      "sl_pct": -0.51,
       "reasons": [
         "金利差+1.50%",
         "EMA下(21/55)",
         "MACD+",
-        "RSI49",
-        "ADX14"
+        "RSI58",
+        "ADX12"
       ],
       "closes": [
-        86.533,
-        86.719,
         86.767,
         86.657,
         86.826,
@@ -1171,11 +1172,11 @@
         86.609,
         86.658,
         86.67,
-        86.476
+        86.653,
+        86.795,
+        86.73
       ],
       "ema_f_series": [
-        86.65705,
-        86.66268,
         86.67217,
         86.67079,
         86.6849,
@@ -1233,11 +1234,11 @@
         86.46049,
         86.47844,
         86.49586,
-        86.49405
+        86.51014,
+        86.53604,
+        86.55367
       ],
       "ema_s_series": [
-        86.90245,
-        86.8959,
         86.8913,
         86.88293,
         86.8809,
@@ -1295,33 +1296,35 @@
         86.61006,
         86.61177,
         86.61385,
-        86.60893
+        86.61525,
+        86.62167,
+        86.62554
       ],
-      "bid": 86.475,
-      "ask": 86.484,
+      "bid": 86.73,
+      "ask": 86.791,
       "qjpy": 1.0,
       "tp_winrate": 32,
       "hold_tp_h": 62,
       "hold_sl_h": 36,
-      "stats_n": 482,
+      "stats_n": 480,
       "swap_day_yen": 36,
       "swap_day_pct": 0.004,
       "swap_tp_yen": 92,
       "swap_tp_pct": 0.01,
-      "combo_tp_yen": 6891,
-      "combo_tp_pct": 0.8,
-      "sl_loss_yen": 4533,
-      "be_days": 127.6
+      "combo_tp_yen": 6687,
+      "combo_tp_pct": 0.77,
+      "sl_loss_yen": 4397,
+      "be_days": 123.4
     },
     {
       "symbol": "CAD_JPY",
-      "price": 112.035,
-      "ef": 112.06986645107973,
-      "es": 112.17919518303388,
-      "rsi": 47.9,
-      "adx": 17.1,
-      "atr": 0.217328,
-      "atr_pct": 0.19,
+      "price": 112.42,
+      "ef": 112.12622321276311,
+      "es": 112.194237293918,
+      "rsi": 60.0,
+      "adx": 15.8,
+      "atr": 0.233308,
+      "atr_pct": 0.21,
       "vol": 5.2,
       "diff": 1.25,
       "foreign_rate": 2.5,
@@ -1330,26 +1333,24 @@
       "quote_rate": 1.25,
       "carry_dir": "買い",
       "swap_sign": "+",
-      "ctr": 0.24,
-      "trend": -0.048,
+      "ctr": 0.239,
+      "trend": 0.192,
       "verdict": "買い寄り（押し目検討）",
       "vcls": "soft",
       "risk": false,
       "risk_note": "",
-      "tp_price": 112.68698,
-      "sl_price": 111.60034,
-      "tp_pct": 0.58,
-      "sl_pct": -0.39,
+      "tp_price": 113.11992,
+      "sl_price": 111.95338,
+      "tp_pct": 0.62,
+      "sl_pct": -0.42,
       "reasons": [
         "金利差+1.25%",
         "EMA下(21/55)",
         "MACD+",
-        "RSI48",
-        "ADX17"
+        "RSI60",
+        "ADX16"
       ],
       "closes": [
-        112.486,
-        112.501,
         112.667,
         112.628,
         112.641,
@@ -1407,11 +1408,11 @@
         112.096,
         112.269,
         112.245,
-        112.035
+        112.028,
+        112.373,
+        112.42
       ],
       "ema_f_series": [
-        112.70425,
-        112.68578,
         112.68407,
         112.67897,
         112.67552,
@@ -1469,11 +1470,11 @@
         112.03491,
         112.05619,
         112.07335,
-        112.06987
+        112.06923,
+        112.09685,
+        112.12622
       ],
       "ema_s_series": [
-        112.39056,
-        112.3945,
         112.40424,
         112.41223,
         112.4204,
@@ -1531,12 +1532,14 @@
         112.17909,
         112.1823,
         112.18454,
-        112.1792
+        112.17895,
+        112.18588,
+        112.19424
       ],
-      "bid": 112.036,
-      "ask": 112.044,
+      "bid": 112.42,
+      "ask": 112.428,
       "qjpy": 1.0,
-      "tp_winrate": 41,
+      "tp_winrate": 42,
       "hold_tp_h": 80,
       "hold_sl_h": 32,
       "stats_n": 486,
@@ -1544,20 +1547,20 @@
       "swap_day_pct": 0.003,
       "swap_tp_yen": 128,
       "swap_tp_pct": 0.01,
-      "combo_tp_yen": 6648,
-      "combo_tp_pct": 0.59,
-      "sl_loss_yen": 4347,
-      "be_days": 113.3
+      "combo_tp_yen": 7128,
+      "combo_tp_pct": 0.63,
+      "sl_loss_yen": 4666,
+      "be_days": 121.2
     },
     {
       "symbol": "AUD_NZD",
-      "price": 1.21064,
-      "ef": 1.2066855999096078,
-      "es": 1.2087155368826434,
-      "rsi": 60.9,
-      "adx": 22.1,
-      "atr": 0.002498,
-      "atr_pct": 0.21,
+      "price": 1.20778,
+      "ef": 1.2068098722017793,
+      "es": 1.2086182470320936,
+      "rsi": 53.0,
+      "adx": 22.2,
+      "atr": 0.002406,
+      "atr_pct": 0.2,
       "vol": 5.6,
       "diff": 2.1,
       "foreign_rate": 4.85,
@@ -1566,26 +1569,24 @@
       "quote_rate": 2.75,
       "carry_dir": "買い",
       "swap_sign": "+",
-      "ctr": 0.375,
-      "trend": 0.072,
+      "ctr": 0.378,
+      "trend": -0.074,
       "verdict": "買い寄り（押し目検討）",
       "vcls": "soft",
       "risk": false,
       "risk_note": "",
-      "tp_price": 1.21814,
-      "sl_price": 1.20564,
-      "tp_pct": 0.62,
-      "sl_pct": -0.41,
+      "tp_price": 1.215,
+      "sl_price": 1.20297,
+      "tp_pct": 0.6,
+      "sl_pct": -0.4,
       "reasons": [
         "金利差+2.10%",
         "EMA下(21/55)",
         "MACD+",
-        "RSI61",
+        "RSI53",
         "ADX22"
       ],
       "closes": [
-        1.21784,
-        1.21464,
         1.2174,
         1.21858,
         1.21415,
@@ -1643,11 +1644,11 @@
         1.2059,
         1.20865,
         1.20846,
-        1.21064
+        1.20838,
+        1.20904,
+        1.20778
       ],
       "ema_f_series": [
-        1.2219,
-        1.22124,
         1.22089,
         1.22068,
         1.22008,
@@ -1705,11 +1706,11 @@
         1.20582,
         1.20607,
         1.20629,
-        1.20669
+        1.20648,
+        1.20671,
+        1.20681
       ],
       "ema_s_series": [
-        1.22051,
-        1.2203,
         1.2202,
         1.22014,
         1.21993,
@@ -1767,32 +1768,34 @@
         1.20865,
         1.20865,
         1.20864,
-        1.20872
+        1.20863,
+        1.20865,
+        1.20862
       ],
-      "bid": 1.21064,
-      "ask": 1.21079,
-      "qjpy": 86.475,
+      "bid": 1.20778,
+      "ask": 1.21011,
+      "qjpy": 86.73,
       "tp_winrate": 41,
       "hold_tp_h": 60,
       "hold_sl_h": 44,
-      "stats_n": 483,
+      "stats_n": 482,
       "swap_day_yen": 60,
       "swap_day_pct": 0.006,
       "swap_tp_yen": 151,
       "swap_tp_pct": 0.01,
-      "combo_tp_yen": 6636,
-      "combo_tp_pct": 0.63,
-      "sl_loss_yen": 4324,
-      "be_days": 71.8
+      "combo_tp_yen": 6413,
+      "combo_tp_pct": 0.61,
+      "sl_loss_yen": 4172,
+      "be_days": 69.2
     }
   ],
   "ranking": [
     {
       "symbol": "TRY_JPY",
       "diff": 34.75,
-      "ctr": 5.838,
-      "vol": 6.0,
-      "trend": -0.207,
+      "ctr": 5.882,
+      "vol": 5.9,
+      "trend": -0.184,
       "verdict": "買い寄り（押し目検討）",
       "vcls": "soft",
       "risk": true
@@ -1800,9 +1803,9 @@
     {
       "symbol": "ZAR_JPY",
       "diff": 6.0,
-      "ctr": 0.58,
-      "vol": 10.4,
-      "trend": -0.368,
+      "ctr": 0.588,
+      "vol": 10.2,
+      "trend": -0.266,
       "verdict": "様子見（下落中）",
       "vcls": "wait",
       "risk": true
@@ -1810,19 +1813,19 @@
     {
       "symbol": "MXN_JPY",
       "diff": 5.25,
-      "ctr": 0.475,
-      "vol": 11.0,
-      "trend": -0.307,
-      "verdict": "様子見（下落中）",
-      "vcls": "wait",
+      "ctr": 0.467,
+      "vol": 11.2,
+      "trend": -0.037,
+      "verdict": "買い寄り（押し目検討）",
+      "vcls": "soft",
       "risk": true
     },
     {
       "symbol": "AUD_NZD",
       "diff": 2.1,
-      "ctr": 0.375,
+      "ctr": 0.378,
       "vol": 5.6,
-      "trend": 0.072,
+      "trend": -0.074,
       "verdict": "買い寄り（押し目検討）",
       "vcls": "soft",
       "risk": false
@@ -1830,9 +1833,9 @@
     {
       "symbol": "HUF_JPY",
       "diff": 4.25,
-      "ctr": 0.317,
+      "ctr": 0.316,
       "vol": 13.4,
-      "trend": -0.016,
+      "trend": 0.169,
       "verdict": "買い寄り（押し目検討）",
       "vcls": "soft",
       "risk": true
@@ -1840,9 +1843,9 @@
     {
       "symbol": "CAD_JPY",
       "diff": 1.25,
-      "ctr": 0.24,
+      "ctr": 0.239,
       "vol": 5.2,
-      "trend": -0.048,
+      "trend": 0.192,
       "verdict": "買い寄り（押し目検討）",
       "vcls": "soft",
       "risk": false
@@ -1850,9 +1853,9 @@
     {
       "symbol": "NZD_JPY",
       "diff": 1.5,
-      "ctr": 0.212,
-      "vol": 7.1,
-      "trend": -0.009,
+      "ctr": 0.216,
+      "vol": 6.9,
+      "trend": 0.11,
       "verdict": "買い寄り（押し目検討）",
       "vcls": "soft",
       "risk": false
@@ -1860,39 +1863,39 @@
   ],
   "link": {
     "fx_ok": true,
-    "fx_generated_at": "2026-12-21 17:41 JST",
-    "fx_age_min": 2,
+    "fx_generated_at": "2026-12-22 03:45 JST",
+    "fx_age_min": 5,
     "fx_stale": false,
     "fx_mode": "mtf",
     "fx_url": "https://kohei-omura.github.io/FX-Signal-Notifier/",
     "yen": {
-      "score": 0.1,
+      "score": -0.12,
       "level": "neutral",
       "label": "中立",
-      "fx": 0.05,
-      "carry": 0.16,
+      "fx": -0.25,
+      "carry": 0.0,
       "fx_fresh": true,
       "detail": [
         {
           "symbol": "USD_JPY",
           "src": "FX",
-          "h1": 1,
+          "h1": 0,
           "h4": 0,
-          "v": 0.4
+          "v": 0.0
         },
         {
           "symbol": "EUR_JPY",
           "src": "FX",
-          "h1": -1,
-          "h4": -1,
-          "v": -1.0
+          "h1": 0,
+          "h4": 0,
+          "v": 0.0
         },
         {
           "symbol": "GBP_JPY",
           "src": "FX",
           "h1": 0,
-          "h4": -1,
-          "v": -0.6
+          "h4": 0,
+          "v": 0.0
         },
         {
           "symbol": "AUD_JPY",
@@ -1904,46 +1907,90 @@
         {
           "symbol": "TRY_JPY",
           "src": "Carry",
-          "v": -0.21
+          "v": -0.18
         },
         {
           "symbol": "ZAR_JPY",
           "src": "Carry",
-          "v": -0.37
+          "v": -0.27
         },
         {
           "symbol": "MXN_JPY",
           "src": "Carry",
-          "v": -0.31
+          "v": -0.04
         },
         {
           "symbol": "HUF_JPY",
           "src": "Carry",
-          "v": -0.02
+          "v": 0.17
         },
         {
           "symbol": "NZD_JPY",
           "src": "Carry",
-          "v": -0.01
+          "v": 0.11
         },
         {
           "symbol": "CAD_JPY",
           "src": "Carry",
-          "v": -0.05
+          "v": 0.19
         }
       ]
     },
     "news_ok": true,
     "news_generated_at": "2026-12-21 09:11 JST",
     "news_warn": null,
-    "news": [],
+    "news": [
+      {
+        "country": "CAD",
+        "time": "2026-12-23 22:30",
+        "title": "GDP m/m",
+        "min": 2560,
+        "pairs": [
+          "CAD_JPY"
+        ]
+      },
+      {
+        "country": "USD",
+        "time": "2026-12-23 22:30",
+        "title": "Core PCE Price Index m/m",
+        "min": 2560,
+        "pairs": [
+          "TRY_JPY",
+          "ZAR_JPY",
+          "MXN_JPY",
+          "HUF_JPY"
+        ]
+      },
+      {
+        "country": "USD",
+        "time": "2026-12-23 22:30",
+        "title": "Final GDP q/q",
+        "min": 2560,
+        "pairs": [
+          "TRY_JPY",
+          "ZAR_JPY",
+          "MXN_JPY",
+          "HUF_JPY"
+        ]
+      }
+    ],
     "news_hold_min": 30,
-    "fx_positions": [],
+    "fx_positions": [
+      {
+        "symbol": "AUD_JPY",
+        "side": "long",
+        "lot": 20000.0,
+        "entry": 104.95,
+        "current": 104.911,
+        "yen": -780,
+        "mode": "swing"
+      }
+    ],
     "fx_risk": {
-      "open_yen": 0,
-      "cap_yen": 4524,
-      "pct": 0,
-      "full": false
+      "open_yen": 4580,
+      "cap_yen": 4356,
+      "pct": 105,
+      "full": true
     }
   },
   "notify_state": {
