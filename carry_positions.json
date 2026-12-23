@@ -1,9 +1,9 @@
 {
-  "equity": 81867,
+  "equity": 76377,
   "lev": 25,
-  "equity_at": 1797922973919,
-  "equity_by": "carry",
+  "equity_at": 1797940964467,
+  "equity_by": "fx",
   "positions": [],
   "positions_at": 1793811622689,
-  "updated_at": "2026-12-22 16:02 JST"
+  "updated_at": "2026-12-23 15:56 JST"
 }
