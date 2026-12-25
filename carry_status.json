@@ -1,5 +1,5 @@
 {
-  "price_ts": "2026-12-24T23:24:40.463101Z",
+  "price_ts": "2026-12-25T05:42:47.32Z",
   "rates": {
     "JPY": 1.25,
     "TRY": 36.0,
@@ -132,7 +132,7 @@
       "note": "GMOコインAPIに無く価格取得不可"
     }
   ],
-  "generated_at": "2026-12-25 08:24 JST",
+  "generated_at": "2026-12-25 14:42 JST",
   "market_open": false,
   "mode": "swing-4H",
   "rate_asof": "2026-11-04",
@@ -1857,48 +1857,20 @@
     }
   ],
   "link": {
-    "fx_ok": true,
-    "fx_generated_at": "2026-12-25 08:21 JST",
-    "fx_age_min": 4,
-    "fx_stale": false,
-    "fx_mode": "mtf",
+    "fx_ok": false,
+    "fx_generated_at": null,
+    "fx_age_min": null,
+    "fx_stale": true,
+    "fx_mode": null,
     "fx_url": "https://kohei-omura.github.io/FX-Signal-Notifier/",
     "yen": {
-      "score": -0.35,
-      "level": "tail",
-      "label": "円安（キャリー追い風）",
-      "fx": -0.7,
+      "score": 0.01,
+      "level": "neutral",
+      "label": "中立",
+      "fx": null,
       "carry": 0.01,
-      "fx_fresh": true,
+      "fx_fresh": false,
       "detail": [
-        {
-          "symbol": "USD_JPY",
-          "src": "FX",
-          "h1": 0,
-          "h4": 1,
-          "v": 0.6
-        },
-        {
-          "symbol": "EUR_JPY",
-          "src": "FX",
-          "h1": 1,
-          "h4": 1,
-          "v": 1.0
-        },
-        {
-          "symbol": "GBP_JPY",
-          "src": "FX",
-          "h1": 0,
-          "h4": 1,
-          "v": 0.6
-        },
-        {
-          "symbol": "AUD_JPY",
-          "src": "FX",
-          "h1": 0,
-          "h4": 1,
-          "v": 0.6
-        },
         {
           "symbol": "TRY_JPY",
           "src": "Carry",
@@ -1932,27 +1904,12 @@
       ]
     },
     "news_ok": true,
-    "news_generated_at": "2026-12-24 10:10 JST",
+    "news_generated_at": "2026-12-25 10:04 JST",
     "news_warn": null,
     "news": [],
     "news_hold_min": 30,
-    "fx_positions": [
-      {
-        "symbol": "GBP_JPY",
-        "side": "long",
-        "lot": 8000.0,
-        "entry": 207.36,
-        "current": 206.965,
-        "yen": -3160,
-        "mode": "swing"
-      }
-    ],
-    "fx_risk": {
-      "open_yen": 3152,
-      "cap_yen": 3677,
-      "pct": 86,
-      "full": false
-    }
+    "fx_positions": [],
+    "fx_risk": null
   },
   "notify_state": {
     "TRY_JPY": {
