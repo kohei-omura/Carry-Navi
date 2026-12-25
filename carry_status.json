@@ -1,5 +1,5 @@
 {
-  "price_ts": "2026-12-25T05:42:47.32Z",
+  "price_ts": "2026-12-25T13:30:35.296917Z",
   "rates": {
     "JPY": 1.25,
     "TRY": 36.0,
@@ -132,7 +132,7 @@
       "note": "GMOコインAPIに無く価格取得不可"
     }
   ],
-  "generated_at": "2026-12-25 14:42 JST",
+  "generated_at": "2026-12-25 22:30 JST",
   "market_open": false,
   "mode": "swing-4H",
   "rate_asof": "2026-11-04",
@@ -1857,20 +1857,48 @@
     }
   ],
   "link": {
-    "fx_ok": false,
-    "fx_generated_at": null,
-    "fx_age_min": null,
-    "fx_stale": true,
-    "fx_mode": null,
+    "fx_ok": true,
+    "fx_generated_at": "2026-12-25 22:25 JST",
+    "fx_age_min": 6,
+    "fx_stale": false,
+    "fx_mode": "mtf",
     "fx_url": "https://kohei-omura.github.io/FX-Signal-Notifier/",
     "yen": {
-      "score": 0.01,
-      "level": "neutral",
-      "label": "中立",
-      "fx": null,
+      "score": -0.27,
+      "level": "tail",
+      "label": "円安（キャリー追い風）",
+      "fx": -0.55,
       "carry": 0.01,
-      "fx_fresh": false,
+      "fx_fresh": true,
       "detail": [
+        {
+          "symbol": "USD_JPY",
+          "src": "FX",
+          "h1": 0,
+          "h4": 0,
+          "v": 0.0
+        },
+        {
+          "symbol": "EUR_JPY",
+          "src": "FX",
+          "h1": 1,
+          "h4": 1,
+          "v": 1.0
+        },
+        {
+          "symbol": "GBP_JPY",
+          "src": "FX",
+          "h1": 0,
+          "h4": 1,
+          "v": 0.6
+        },
+        {
+          "symbol": "AUD_JPY",
+          "src": "FX",
+          "h1": 0,
+          "h4": 1,
+          "v": 0.6
+        },
         {
           "symbol": "TRY_JPY",
           "src": "Carry",
@@ -1909,7 +1937,12 @@
     "news": [],
     "news_hold_min": 30,
     "fx_positions": [],
-    "fx_risk": null
+    "fx_risk": {
+      "open_yen": 0,
+      "cap_yen": 3677,
+      "pct": 0,
+      "full": false
+    }
   },
   "notify_state": {
     "TRY_JPY": {
