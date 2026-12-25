@@ -1,5 +1,5 @@
 {
-  "price_ts": "2026-12-25T19:42:27.317125Z",
+  "price_ts": "2026-12-25T23:50:57.710141Z",
   "rates": {
     "JPY": 1.25,
     "TRY": 36.0,
@@ -132,7 +132,7 @@
       "note": "GMOコインAPIに無く価格取得不可"
     }
   ],
-  "generated_at": "2026-12-26 04:42 JST",
+  "generated_at": "2026-12-26 08:50 JST",
   "market_open": false,
   "mode": "swing-4H",
   "rate_asof": "2026-11-04",
@@ -1858,8 +1858,8 @@
   ],
   "link": {
     "fx_ok": true,
-    "fx_generated_at": "2026-12-26 04:41 JST",
-    "fx_age_min": 2,
+    "fx_generated_at": "2026-12-26 08:46 JST",
+    "fx_age_min": 5,
     "fx_stale": false,
     "fx_mode": "mtf",
     "fx_url": "https://kohei-omura.github.io/FX-Signal-Notifier/",
