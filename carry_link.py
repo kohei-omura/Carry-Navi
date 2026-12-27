@@ -17,6 +17,7 @@ FX Navi が5分ごとに公開している2つのファイルを読み、キャ�
 import sys, datetime
 from zoneinfo import ZoneInfo
 import requests
+import carry_private
 
 JST = ZoneInfo("Asia/Tokyo")
 
@@ -216,7 +217,7 @@ def overlap_notes(symbol, fx_pos):
 def build_link(carry_pairs, now=None):
     """FXの公開ファイルを読み、carry_status.json の "link" を作る。失敗しても例外は出さない。"""
     now = now or datetime.datetime.now(JST)
-    fx = _get_json(FX_STATUS_URL)
+    fx = carry_private.merge_fx(_get_json(FX_STATUS_URL))      # 建玉は非公開側にあればそちら
     news = _get_json(FX_NEWS_URL)
     events, news_warn = parse_news(news, now)
     fx_gen = _parse_gen((fx or {}).get("generated_at"))

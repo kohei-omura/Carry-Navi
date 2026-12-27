@@ -18,6 +18,7 @@ from email.mime.text import MIMEText
 from email.utils import formatdate
 from zoneinfo import ZoneInfo
 import requests
+import carry_private   # 個人の記録を置く非公開リポジトリ
 import carry_link   # FX Navi(FX-Signal-Notifier)との連携（円の強さ・指標カレンダー・FX保有）
 
 JST = ZoneInfo("Asia/Tokyo")
@@ -477,7 +478,7 @@ def build_status(ticker, market_open):
     yen_lv=((link or {}).get("yen") or {}).get("level")
     now_s=datetime.datetime.now(JST).strftime("%Y-%m-%d %H:%M")
     targets, nstate = select_notify(pairs, buys, prev_state, events, yen_lv, now_s)
-    pos_msgs, pstate = check_positions(load_positions(), ticker, _load_prev_state("pos_state"), market_open, now_s,
+    pos_msgs, pstate = check_positions(load_positions(carry_private.positions_file(POS_FILE)), ticker, carry_private.prev_state(STATUS_FILE), market_open, now_s,
                                         {p["symbol"]: (p["vcls"], p["trend"]) for p in pairs})
 
     msgs=[]
@@ -510,8 +511,7 @@ def build_status(ticker, market_open):
             "market_open":market_open,"mode":"swing-4H","rate_asof":RATE_ASOF,
             "jpy_rate":POLICY_RATES["JPY"],"pairs":pairs,"ranking":ranking,
             "link":link,"notify_state":nstate,"pos_state":pstate}
-    with open(STATUS_FILE,"w",encoding="utf-8") as f:
-        json.dump(status, f, ensure_ascii=False, indent=2)
+    carry_private.save_status(STATUS_FILE, status)
     return pos_msgs + msgs          # 保有のTP/SL到達を先頭に（行動が必要なため）
 
 
@@ -584,6 +584,7 @@ def main():
     now=datetime.datetime.now(JST).strftime("%Y-%m-%d %H:%M JST")
     if os.environ.get("TEST_NOTIFY","").lower()=="true":
         m=f"✅ Carry Naviテスト通知\n{now}"; print(m); notify_line(m,force=True); notify_mail("【Carry】テスト",m,force=True); return
+    carry_private.guard(notify_line, notify_mail)
     market_open=market_is_open(); ticker=fetch_ticker()
     notify=build_status(ticker,market_open)
     if not market_open: print(f"[INFO] {now} 市場クローズ")
@@ -592,7 +593,7 @@ def main():
           +xmarket_note()
           +"\n\n※金利差・スワップは変動。キャリーは急落リスク大。自己責任で。"
           +f"\n📊 FX Navi（主要円ペア）: {carry_link.FX_APP_URL}")
-    print(body); notify_line(body); notify_mail(compose_subject(notify),body)
+    carry_private.log(body); notify_line(body); notify_mail(compose_subject(notify),body)
 
 if __name__=="__main__":
     main()

@@ -456,7 +456,7 @@ details.fold>.foldbody{animation:fade .25s both}
   <details class="fold" data-fold="set_gh">
   <summary class="sec">保有の保存（GitHub）</summary>
   <div class="glass form foldbody">
-    <div class="f"><label>GitHubトークン（Carry-Naviに書き込めるもの）</label><input id="ghTok" type="password" autocomplete="off" placeholder="github_pat_… / ghp_…"></div>
+    <div class="f"><label>GitHubトークン（Carry-Navi と fx-navi-private に書き込めるもの）</label><input id="ghTok" type="password" autocomplete="off" placeholder="github_pat_… / ghp_…"></div>
     <div class="nbtns"><button class="nbtn go" id="ghSave" type="button">保存して同期</button><button class="nbtn" id="ghClear" type="button">解除</button></div>
     <div class="hint" id="ghMsg" style="margin-top:10px"></div>
     <div class="hint" style="margin-top:8px">保有ポジションと共通資金を <b>carry_positions.json</b> に保存し、FX Naviが証拠金の計算に使います。トークンが無いと保有はこの端末だけに残り、<b>FX Navi側の推奨数量にCarryの保有が反映されません</b>。FX Naviのトークンが両リポジトリに使えるなら同じものでOKです（トークンはこの端末にだけ保存）。</div>
@@ -1015,6 +1015,15 @@ function render(){
    ・FX-Signal-Notifier/data/positions.json … FXの保有（公開）。ここから証拠金の使用分を計算
    ・FX-Signal-Notifier/data/account.json   … FX側で入れた共通資金。新しい方を採用する */
 const SHARE_FILE='carry_positions.json',GH_OWNER='kohei-omura',GH_REPO='Carry-Navi';
+/* 非公開リポジトリ fx-navi-private。サーバーが使い始めると、Carry=carry_status.json・FX=status.json に private が付く。
+   読めない時に「保有なし」と見せないよう、理由を PRIVERR に残して画面に出す。 */
+const PRIV_REPO='fx-navi-private';let PRIVERR='';
+async function privRead(name){const t=ghTok();if(!t){PRIVERR='GitHub未設定のため、非公開の建玉と資金を読めません';throw new Error(PRIVERR);}
+  let r;try{r=await fetch(`https://api.github.com/repos/${GH_OWNER}/${PRIV_REPO}/contents/${name}?t=${Date.now()}`,{headers:ghH(t),cache:'no-store'});}
+  catch(e){PRIVERR='建玉の保管場所（非公開）に今つながりません';throw new Error(PRIVERR);}
+  if(r.ok){PRIVERR='';const j=await r.json();return{data:b64d(j.content),sha:j.sha};}
+  if(r.status===404&&name!=='positions.json'){await privRead('positions.json');return{data:null,sha:undefined};}   // 404は「権限なし」と「まだ無い」の両方で返る
+  PRIVERR=r.status===401||r.status===403||r.status===404?'トークンに '+PRIV_REPO+' の権限がありません（または期限切れ）':'建玉の保管場所（非公開）が '+r.status+' を返しました';throw new Error(PRIVERR);}
 const FXF=(f)=>['../FX-Signal-Notifier/data/'+f,'https://raw.githubusercontent.com/kohei-omura/FX-Signal-Notifier/main/data/'+f];
 let FXPOS=null,FXACC=null,SHARED=null,SYNC={st:'',msg:''},PUSH_T=null;
 function ghTok(){
@@ -1034,11 +1043,12 @@ function schedulePush(){
 }
 async function pushShared(retry){
   const t=ghTok();if(!t)return;
-  const url=`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${SHARE_FILE}`;
+  const priv=!!(S&&S.private),url=`https://api.github.com/repos/${GH_OWNER}/${priv?PRIV_REPO:GH_REPO}/contents/${SHARE_FILE}`;
   SYNC={st:'busy',msg:'保存中…'};renderSync();
   try{
-    let sha;const g=await fetch(url+'?ref=main&t='+Date.now(),{headers:ghH(t),cache:'no-store'});
-    if(g.ok)sha=(await g.json()).sha;else if(g.status!==404)throw new Error('読込 '+g.status);
+    let sha;if(priv)sha=(await privRead(SHARE_FILE)).sha;
+    else{const g=await fetch(url+'?ref=main&t='+Date.now(),{headers:ghH(t),cache:'no-store'});
+    if(g.ok)sha=(await g.json()).sha;else if(g.status!==404)throw new Error('読込 '+g.status);}
     const body=sharedBody();
     const r=await fetch(url,{method:'PUT',headers:{...ghH(t),'Content-Type':'application/json'},
       body:JSON.stringify({message:'carry: 保有・共通資金を更新 [skip ci]',content:b64e(body),sha,branch:'main'})});
@@ -1050,6 +1060,7 @@ async function pushShared(retry){
 }
 async function readOwnFile(){
   const t=ghTok();
+  if(S&&S.private){try{const x=await privRead(SHARE_FILE);return x.data&&x.data.updated_at?x.data:{_missing:true};}catch(e){return null;}}   // 読めない時は何もしない（この端末の保有はそのまま）
   if(t){try{const r=await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${SHARE_FILE}?ref=main&t=${Date.now()}`,{headers:ghH(t),cache:'no-store'});
     if(r.ok)return b64d((await r.json()).content);if(r.status===404)return{_missing:true};}catch(e){}}
   return await getJson([SHARE_FILE]);
@@ -1061,6 +1072,9 @@ function adoptEquity(eq,lev,at,by){
   return true;
 }
 async function pullShared(){
+  if(!S){try{const r=await fetch('carry_status.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;S=S||await r.json();}catch(e){return;}}   // 保管場所がどちらか分かるまで読み書きしない
+  if(!FX)await loadFx();
+  const fxPriv=!!(FX&&FX.private),fxRead=f=>fxPriv?privRead(f).then(x=>x.data).catch(()=>getJson(FXF(f))):getJson(FXF(f));
   const f=await readOwnFile();
   if(f&&!f._missing){
     SHARED=f;
@@ -1070,10 +1084,11 @@ async function pullShared(){
     adoptEquity(+f.equity,+f.lev,+f.equity_at||0,f.equity_by||'carry');
     if(ghTok()&&posAt()>(f.positions_at||0))schedulePush();         // この端末の方が新しければ送る
   }else if(ghTok()&&(posLoad().length||CFG.eq_at)){schedulePush();}  // 初回：まだファイルが無い
-  const acc=await getJson(FXF('account.json'));
+  const acc=await fxRead('account.json');
   if(acc){FXACC=acc;if(adoptEquity(+acc.equity,+acc.lev,+acc.equity_at||0,'fx')&&ghTok())schedulePush();}
-  const fp=await getJson(FXF('positions.json'));
+  const fp=await fxRead('positions.json');
   if(fp&&Array.isArray(fp.positions))FXPOS=fp.positions.filter(p=>(p.status||'open')==='open');
+  if((fxPriv||S.private)&&PRIVERR)SYNC={st:'err',msg:'🔒 '+PRIVERR};else if(SYNC.st==='err'&&/^🔒/.test(SYNC.msg))SYNC={st:'',msg:''};
   if(!SYNC.st)SYNC=ghTok()?{st:'ok',msg:'✔ 同期中'}:{st:'local',msg:'GitHub未設定：保有はこの端末だけ（FX Naviの計算に入りません）'};
   renderSync();render();
 }
@@ -1109,7 +1124,7 @@ function pool(){
   return{eq,lev,mFx,mCa,plFx,plCa,used,free,rate:used>0?(eq+plFx+plCa)/used*100:null,nFx:fxOpenList().length,nCa:posLoad().length};
 }
 function poolLine(P){
-  return`<small class="kel">👛 共通資金 ${yen(P.eq)} ／ 空き <b class="${P.free>0?'up':'dn'}">${yen(Math.max(0,P.free))}</b>（FX Navi使用 ${yen(P.mFx)}・Carry使用 ${yen(P.mCa)}${P.plFx+P.plCa?'・含み '+fy(P.plFx+P.plCa):''}）</small>`;
+  return`<small class="kel">👛 共通資金 ${yen(P.eq)} ／ 空き <b class="${P.free>0?'up':'dn'}">${yen(Math.max(0,P.free))}</b>（FX Navi使用 ${yen(P.mFx)}・Carry使用 ${yen(P.mCa)}${P.plFx+P.plCa?'・含み '+fy(P.plFx+P.plCa):''}）${FX&&FX.private&&PRIVERR?'<br><span class="dn">🔒 FX Naviの建玉を読めないため、空きは実際より多く出ています（'+esc(PRIVERR)+'）</span>':''}</small>`;
 }
 function renderPfSize(){
   const el=$('#pfSize');if(!el||!S)return;const p=findPair($('#pfSym').value);if(!p){el.innerHTML='';return;}
