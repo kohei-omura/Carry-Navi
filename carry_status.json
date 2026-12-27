@@ -1,5 +1,5 @@
 {
-  "price_ts": "2026-12-27T15:59:13.086756Z",
+  "price_ts": "2026-12-27T15:59:48.198025Z",
   "rates": {
     "JPY": 1.25,
     "TRY": 36.0,
@@ -1859,7 +1859,7 @@
   "link": {
     "fx_ok": true,
     "fx_generated_at": "2026-12-28 00:55 JST",
-    "fx_age_min": 4,
+    "fx_age_min": 5,
     "fx_stale": false,
     "fx_mode": "mtf",
     "fx_url": "https://kohei-omura.github.io/FX-Signal-Notifier/",
